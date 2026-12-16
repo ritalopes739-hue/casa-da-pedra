@@ -6,15 +6,18 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Pedidos ficam na memória enquanto o servidor estiver ativo.
 const orders = new Map();
+
+// Limites atuais da promoção e da CashinPay
+const MIN_PIX = 10;
+const MAX_PIX = 1000;
 
 // Catálogo oficial da loja
 const products = {
-  "kit-pedra": { name: "Kit Pedra-Sabão Artesanal Maciça", price: 1250, type: "kit" },
+  "kit-pedra": { name: "Kit Pedra-Sabão Artesanal Maciça", price: 845.99, type: "kit" },
   "kit-mineral": { name: "Kit Mineral / Granito Moderno", price: 699.90, type: "kit" },
   "kit-popular": { name: "Kit Popular Básico", price: 349.90, type: "kit" },
-  "kit-premium": { name: "Kit Premium Sofisticado", price: 1399.90, type: "kit" },
+  "kit-premium": { name: "Kit Premium Sofisticado", price: 945.99, type: "kit" },
 
   "pedra-2l": { name: "Pedra-Sabão — Panela 2L", price: 280, type: "extra" },
   "pedra-3l": { name: "Pedra-Sabão — Panela 3L", price: 330, type: "extra" },
@@ -148,7 +151,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// WEBHOOK: precisa receber o corpo original para validar a assinatura.
+// WEBHOOK
 app.post(
   "/webhook",
   express.raw({ type: "application/json" }),
@@ -291,11 +294,19 @@ app.post("/criar-pix", async (req, res) => {
       });
     }
 
+    // O servidor calcula o valor usando o catálogo oficial.
     const orderData = calculateOrder(cart);
 
-    if (orderData.total < 5 || orderData.total > 10000) {
+    // Limite mínimo e máximo da cobrança PIX.
+    if (orderData.total < MIN_PIX) {
       return res.status(400).json({
-        error: "O valor do pedido deve ficar entre R$ 5 e R$ 10.000."
+        error: "O valor mínimo por cobrança PIX é R$ 10,00."
+      });
+    }
+
+    if (orderData.total > MAX_PIX) {
+      return res.status(400).json({
+        error: "Atenção! Limite da promoção. Nossa promoção é válida somente para compras de até R$ 1.000,00. O valor total do seu pedido ultrapassou esse limite. Retire alguns produtos do carrinho para concluir sua compra e aproveitar a promoção. Agradecemos sua compreensão!"
       });
     }
 

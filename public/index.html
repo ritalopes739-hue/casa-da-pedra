@@ -12,18 +12,46 @@
 html{scroll-behavior:smooth}
 body{font-family:Georgia,serif;background:#f5f0e6;color:#211d18}
 
-header{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;border-bottom:3px solid #b18a42}
-header h1{font-size:30px;letter-spacing:3px}
-header p{margin-top:8px}
+/* CABECALHO E MENU */
+header{
+background:#171512;
+color:#d8b56b;
+padding:18px 20px;
+border-bottom:3px solid #b18a42;
+position:sticky;
+top:0;
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+text-align:left;
+}
+
+header h1{
+font-size:25px;
+letter-spacing:2px;
+line-height:1.2;
+}
+
+header p{
+margin-top:5px;
+font-size:13px;
+letter-spacing:2px;
+color:#e5c477;
+}
 
 /* MENU DE TRES BARRINHAS */
 nav{
+position:absolute;
+top:100%;
+right:0;
+width:100%;
 background:#252019;
-padding:12px 15px;
-position:sticky;
-top:0;
-z-index:50;
-text-align:center;
+text-align:right;
 border-bottom:1px solid #b18a42;
 }
 
@@ -38,8 +66,8 @@ font-size:27px;
 display:flex;
 align-items:center;
 justify-content:center;
-margin:auto;
 cursor:pointer;
+flex-shrink:0;
 }
 
 .menu-toggle:hover{background:#49371e}
@@ -47,9 +75,9 @@ cursor:pointer;
 .menu-links{
 display:none;
 flex-direction:column;
-align-items:center;
-gap:5px;
-padding:15px 0 5px;
+align-items:stretch;
+gap:0;
+padding:8px 15px 12px;
 }
 
 .menu-links.open{display:flex}
@@ -58,10 +86,12 @@ padding:15px 0 5px;
 color:#f1dfb5;
 text-decoration:none;
 font-size:15px;
-padding:12px 20px;
+padding:14px 15px;
 width:100%;
 max-width:300px;
+margin-left:auto;
 border-bottom:1px solid #655333;
+text-align:right;
 }
 
 .menu-links a:hover{
@@ -144,7 +174,10 @@ button{cursor:pointer;font-family:Georgia,serif}
 footer{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;font-size:13px;line-height:1.8}
 
 @media(max-width:600px){
-header h1{font-size:25px}
+header{padding:15px 14px}
+header h1{font-size:20px;letter-spacing:1.5px}
+header p{font-size:11px;letter-spacing:1.5px}
+.menu-toggle{width:44px;height:40px;font-size:25px}
 .hero{padding:60px 18px}
 .hero h2{font-size:27px}
 .section{padding:38px 13px}
@@ -158,13 +191,14 @@ header h1{font-size:25px}
 <body>
 
 <header>
+<div class="brand">
 <h1>CASA DA PEDRA</h1>
-<p>Panelas e Tradições</p>
-</header>
+<p>7 anos de tradição</p>
+</div>
 
-<nav>
 <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">☰</button>
 
+<nav>
 <div class="menu-links" id="menu-links">
 <a href="#inicio">Início</a>
 <a href="#quem-somos">Quem somos</a>
@@ -173,6 +207,7 @@ header h1{font-size:25px}
 <a href="#carrinho">Carrinho</a>
 </div>
 </nav>
+</header>
 
 <section class="hero" id="inicio">
 <h2>Tradição que transforma sua cozinha</h2>

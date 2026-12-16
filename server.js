@@ -1,13 +1,22 @@
 
 const express = require("express");
 const crypto = require("crypto");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Configuração CORS
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.header(
+    "Access-Control-Allow-Methods",
+    "GET, POST, OPTIONS"
+  );
+  res.header(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization"
+  );
 
   if (req.method === "OPTIONS") {
     return res.sendStatus(204);
@@ -15,65 +24,67 @@ app.use((req, res, next) => {
 
   next();
 });
-// Webhook: manter o corpo original para validar a assinatura
+
+// Webhook CashinPay
 app.post(
   "/webhook",
   express.raw({ type: "application/json" }),
   (req, res) => {
-    const secret = process.env.CASHINPAY_WEBHOOK_SECRET;
-    const signature = req.get("X-CashinPay-Signature");
-
-    if (!secret || !signature) {
-      return res.sendStatus(401);
-    }
-
-    const expected = crypto
-      .createHmac("sha256", secret)
-      .update(req.body)
-      .digest("hex");
-
-    const received = Buffer.from(signature, "hex");
-    const correct = Buffer.from(expected, "hex");
-
-    if (
-      received.length !== correct.length ||
-      !crypto.timingSafeEqual(received, correct)
-    ) {
-      return res.sendStatus(401);
-    }
-
-    let event;
-
     try {
-      event = JSON.parse(req.body.toString());
-    } catch {
+      const secret = process.env.CASHINPAY_WEBHOOK_SECRET;
+      const signature = req.get("X-CashinPay-Signature");
+
+      if (!secret || !signature) {
+        return res.sendStatus(401);
+      }
+
+      const expected = crypto
+        .createHmac("sha256", secret)
+        .update(req.body)
+        .digest("hex");
+
+      const received = Buffer.from(signature, "hex");
+      const correct = Buffer.from(expected, "hex");
+
+      if (
+        received.length !== correct.length ||
+        !crypto.timingSafeEqual(received, correct)
+      ) {
+        return res.sendStatus(401);
+      }
+
+      const event = JSON.parse(req.body.toString());
+
+      if (event.event === "transaction.paid") {
+        console.log("PIX PAGO:", event.data.id);
+      }
+
+      if (event.event === "transaction.expired") {
+        console.log("PIX EXPIRADO:", event.data.id);
+      }
+
+      if (event.event === "transaction.pending") {
+        console.log("PIX PENDENTE:", event.data.id);
+      }
+
+      return res.json({ received: true });
+
+    } catch (error) {
+      console.error("Erro no webhook:", error);
       return res.sendStatus(400);
     }
-
-    if (event.event === "transaction.paid") {
-      console.log("PIX PAGO:", event.data.id);
-    }
-
-    if (event.event === "transaction.expired") {
-      console.log("PIX EXPIRADO:", event.data.id);
-    }
-
-    if (event.event === "transaction.pending") {
-      console.log("PIX PENDENTE:", event.data.id);
-    }
-
-    return res.json({ received: true });
   }
 );
 
-// JSON para as demais rotas
+// Receber JSON nas demais rotas
 app.use(express.json());
+
+// Disponibilizar arquivos da loja
+app.use(express.static(path.join(__dirname, "public")));
 
 // Página inicial
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/public/index.html");
-});
-  res.send("Casa da Pedra funcionando!");
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 // Criar cobrança PIX
@@ -90,10 +101,9 @@ app.post("/criar-pix", async (req, res) => {
     const { amount, customer } = req.body;
 
     if (
-      !amount ||
+      !Number.isFinite(Number(amount)) ||
       Number(amount) < 5 ||
-      Number(amount) > 10000 ||
-      !Number.isFinite(Number(amount))
+      Number(amount) > 10000
     ) {
       return res.status(400).json({
         error: "O valor deve ser entre R$ 5 e R$ 10.000."
@@ -116,7 +126,7 @@ app.post("/criar-pix", async (req, res) => {
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiKey}`,
+          Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
@@ -134,11 +144,10 @@ app.post("/criar-pix", async (req, res) => {
     const resultado = await resposta.json();
 
     if (!resposta.ok) {
-      console.error("Erro CashinPay:", resposta.status, resultado);
+      console.error("Erro CashinPay:", resultado);
 
       return res.status(resposta.status).json({
-        error: "Não foi possível criar o PIX.",
-        details: resultado
+        error: "Não foi possível criar o PIX."
       });
     }
 
@@ -153,8 +162,8 @@ app.post("/criar-pix", async (req, res) => {
       copy_paste: pix.copy_paste
     });
 
-  } catch (erro) {
-    console.error("Erro ao criar PIX:", erro);
+  } catch (error) {
+    console.error("Erro ao criar PIX:", error);
 
     return res.status(500).json({
       error: "Erro interno ao criar cobrança PIX."
@@ -163,7 +172,8 @@ app.post("/criar-pix", async (req, res) => {
 });
 
 // Iniciar servidor
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log("Servidor iniciado na porta " + PORT);
 });
+
 

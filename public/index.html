@@ -20,205 +20,111 @@ html{scroll-behavior:smooth}
 
 body{font-family:Georgia,serif;background:#f5f0e6;color:#211d18}
 
-header{
-
-background:#171512;color:#d8b56b;text-align:center;
-
-padding:30px 15px;border-bottom:3px solid #b18a42
-
-}
+header{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;border-bottom:3px solid #b18a42}
 
 header h1{font-size:30px;letter-spacing:3px}
 
 header p{margin-top:8px}
 
-nav{
+nav{background:#252019;padding:15px;text-align:center;position:sticky;top:0;z-index:5}
 
-background:#252019;padding:16px;text-align:center;
+nav a{color:#f1dfb5;text-decoration:none;margin:0 8px;font-size:14px;display:inline-block;padding:5px}
 
-position:sticky;top:0;z-index:5
-
-}
-
-nav a{
-
-color:#f1dfb5;text-decoration:none;margin:0 9px;
-
-font-size:14px;display:inline-block;padding:4px
-
-}
-
-nav a:hover{color:#d8b56b}
-
-.hero{
-
-background:linear-gradient(135deg,#211c16,#59452b);
-
-color:#fff2d7;text-align:center;padding:85px 20px
-
-}
+.hero{background:linear-gradient(135deg,#211c16,#59452b);color:#fff2d7;text-align:center;padding:75px 20px}
 
 .hero h2{font-size:34px;margin-bottom:16px}
 
 .hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto}
 
-.section{padding:55px 18px;text-align:center}
+.section{padding:50px 18px;text-align:center}
 
-.section h2{color:#735326;font-size:29px;margin-bottom:15px}
+.section h2{color:#735326;font-size:28px;margin-bottom:15px}
 
-.intro{line-height:1.7;max-width:700px;margin:0 auto 30px}
+.intro{line-height:1.7;max-width:750px;margin:0 auto 25px}
 
-.kits{
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:30px auto}
 
-display:grid;
+.card{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 5px 16px #00000012}
 
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+.photo{height:220px;background:#28231c;display:flex;align-items:center;justify-content:center;overflow:hidden}
 
-gap:22px;max-width:1100px;margin:30px auto
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
 
-}
+.card-content{padding:20px}
 
-.card{
-
-background:#fffaf0;border:1px solid #c5a66b;
-
-border-radius:10px;overflow:hidden;text-align:left;
-
-box-shadow:0 5px 16px #00000012
-
-}
-
-.photo{
-
-height:220px;background:#28231c;
-
-display:flex;align-items:center;justify-content:center;
-
-overflow:hidden
-
-}
-
-.photo img{
-
-width:100%;height:100%;object-fit:cover;
-
-display:block
-
-}
-
-.card-content{padding:22px}
-
-.card h3{color:#735326;font-size:21px;margin-bottom:12px}
+.card h3{color:#735326;font-size:20px;margin-bottom:12px}
 
 .card p{font-size:14px;line-height:1.65;margin:9px 0}
 
-.card strong{color:#49371e}
-
 .card ul{padding-left:19px;font-size:14px;line-height:1.8;margin:10px 0}
 
-.life{
+.price{font-size:24px;color:#735326;font-weight:bold;margin:16px 0}
 
-border-top:1px solid #dfcfaa;margin-top:15px;
+.old-info{font-size:12px;color:#766b59}
 
-padding-top:13px;color:#735326;font-weight:bold
+.life{border-top:1px solid #dfcfaa;margin-top:15px;padding-top:13px;color:#735326;font-weight:bold}
 
-}
+.warning{font-size:13px!important;color:#725c3c;background:#f4ead5;padding:12px;border-radius:6px}
 
-.warning{
+button{cursor:pointer;font-family:Georgia,serif}
 
-font-size:13px!important;color:#725c3c;
+.add-button,.buy-button{width:100%;background:#211d18;color:#e5c477;border:1px solid #b18a42;border-radius:6px;padding:13px;font-size:15px;margin-top:12px}
 
-background:#f4ead5;padding:12px;border-radius:6px
+.add-button:hover,.buy-button:hover{background:#49371e}
 
-}
+.products{max-width:1000px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 
-.notice{
+.product{background:#fffaf0;border:1px solid #c5a66b;border-radius:8px;padding:17px;text-align:left}
 
-margin:25px auto;max-width:700px;padding:25px;
+.product h3{font-size:16px;color:#735326;margin-bottom:8px}
 
-border:1px solid #c5a66b;background:#fffaf0;
+.product p{font-size:13px;margin:7px 0}
 
-border-radius:8px;line-height:1.7
+.product .price{font-size:19px;margin:10px 0}
 
-}
+.cart-area{max-width:850px;margin:25px auto;background:#211d18;color:#f8edda;border:1px solid #b18a42;border-radius:10px;padding:22px;text-align:left}
 
-.promo{
+.cart-area h3{color:#d8b56b;text-align:center;font-size:23px;margin-bottom:18px}
 
-max-width:750px;margin:25px auto;background:#211d18;
+.cart-empty{text-align:center;padding:20px;color:#d8c9a9}
 
-color:#f8edda;border:1px solid #b18a42;
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #655333;font-size:14px}
 
-border-radius:10px;padding:25px;text-align:left
+.cart-item small{display:block;color:#d5c4a1;margin-top:5px}
 
-}
+.quantity{display:flex;align-items:center;gap:8px;white-space:nowrap}
 
-.promo h3{
+.quantity button{width:28px;height:28px;border:1px solid #b18a42;background:#49371e;color:white;border-radius:4px;font-size:17px}
 
-text-align:center;color:#d8b56b;
+.remove{background:transparent;border:0;color:#e8a6a0;font-size:12px;margin-top:5px}
 
-font-size:23px;margin-bottom:20px
+.summary{margin-top:20px;border-top:1px solid #b18a42;padding-top:15px}
 
-}
+.summary p{display:flex;justify-content:space-between;gap:10px;margin:10px 0}
 
-.promo-row{
+.summary .total{font-size:23px;color:#e2c078;font-weight:bold}
 
-display:flex;justify-content:space-between;
+.discount-note{font-size:13px;color:#e2c078;line-height:1.6;margin-top:12px}
 
-gap:15px;padding:14px 5px;
+.notice{margin:25px auto;max-width:700px;padding:25px;border:1px solid #c5a66b;background:#fffaf0;border-radius:8px;line-height:1.7}
 
-border-bottom:1px solid #655333
-
-}
-
-.promo-row:last-child{border:0}
-
-.discount{
-
-color:#e2c078;font-size:22px;
-
-font-weight:bold;white-space:nowrap
-
-}
-
-.extra{
-
-display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-
-gap:12px;max-width:800px;margin:25px auto
-
-}
-
-.extra div{
-
-background:#fffaf0;border:1px solid #c5a66b;
-
-padding:18px;border-radius:8px
-
-}
-
-footer{
-
-background:#171512;color:#d8b56b;
-
-text-align:center;padding:30px 15px;
-
-font-size:13px;line-height:1.8
-
-}
+footer{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;font-size:13px;line-height:1.8}
 
 @media(max-width:600px){
 
 header h1{font-size:25px}
 
-.hero{padding:65px 18px}
+.hero{padding:60px 18px}
 
-.hero h2{font-size:28px}
+.hero h2{font-size:27px}
 
-.section{padding:42px 14px}
+.section{padding:38px 13px}
 
-nav a{margin:3px 5px;font-size:13px}
+nav a{margin:2px 4px;font-size:12px}
 
-.photo{height:210px}
+.photo{height:205px}
+
+.cart-item{flex-wrap:wrap}
 
 }
 
@@ -242,11 +148,9 @@ nav a{margin:3px 5px;font-size:13px}
 
 <a href="#produtos">Nossos Kits</a>
 
-<a href="#materiais">Materiais</a>
+<a href="#adicionais">Peças avulsas</a>
 
-<a href="#adicionais">Itens adicionais</a>
-
-<a href="#promocoes">Promoções</a>
+<a href="#carrinho">Carrinho</a>
 
 </nav>
 
@@ -262,47 +166,33 @@ nav a{margin:3px 5px;font-size:13px}
 
 <h2>Nossos quatro kits</h2>
 
-<p class="intro">Escolha o conjunto que combina com sua cozinha. Cada modelo possui materiais, características e cuidados próprios.</p>
+<p class="intro">Escolha seu kit e complete sua compra com peças individuais. Adicione produtos ao carrinho para visualizar automaticamente seus descontos.</p>
 
 <div class="kits">
 
 <article class="card">
 
-<div class="photo">
-
-<img src="/images/IMG_1470.png" alt="Kit Pedra-Sabão Artesanal Maciça">
-
-</div>
+<div class="photo"><img src="/images/IMG_1470.png" alt="Kit Pedra-Sabão Artesanal Maciça"></div>
 
 <div class="card-content">
 
-<h3>1. Kit Pedra-Sabão Artesanal Maciça</h3>
+<h3>Kit Pedra-Sabão Artesanal Maciça</h3>
 
-<p><strong>Material:</strong> Pedra-sabão (esteatita) 100% natural, alças em aço inox ou latão e acabamento polido e curado com óleo próprio para alimentos.</p>
+<p><strong>Material:</strong> Pedra-sabão 100% natural, alças em aço inox ou latão e acabamento polido e curado.</p>
 
-<p><strong>Composição:</strong></p>
+<p><strong>Composição:</strong> panelas de 2L, 3L e 4L e frigideira de 24 cm.</p>
 
-<ul>
+<p><strong>Características:</strong> base espessa, retenção prolongada de calor e visual rústico.</p>
 
-<li>Panela de 2 litros</li>
+<p><strong>Uso indicado:</strong> gás, lenha, forno e churrasqueira.</p>
 
-<li>Panela de 3 litros</li>
+<p class="life">Vida útil estimada: 10 a 20 anos ou mais.</p>
 
-<li>Panela de 4 litros</li>
+<p class="warning">Cuidados: evite quedas, choque térmico e esponja de aço.</p>
 
-<li>Frigideira de 24 cm</li>
+<div class="price">R$ 1.250,00</div>
 
-<li>Grelha</li>
-
-</ul>
-
-<p><strong>Características:</strong> Base espessa, retenção prolongada de calor, peso elevado e visual rústico.</p>
-
-<p><strong>Uso indicado:</strong> Gás, lenha, forno e churrasqueira.</p>
-
-<p class="life">Vida útil estimada: 10 a 20 anos ou mais, com os cuidados adequados.</p>
-
-<p class="warning">Cuidados: evite quedas e choque térmico. Não utilize esponja de aço.</p>
+<button class="add-button" onclick="addProduct('kit-pedra')">Adicionar kit ao carrinho</button>
 
 </div>
 
@@ -310,29 +200,27 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">
-
-<img src="/images/IMG_1469.png" alt="Kit Mineral Granito Moderno">
-
-</div>
+<div class="photo"><img src="/images/IMG_1469.png" alt="Kit Mineral Granito Moderno"></div>
 
 <div class="card-content">
 
-<h3>2. Kit Mineral / Granito Moderno</h3>
+<h3>Kit Mineral / Granito Moderno</h3>
 
-<p><strong>Material:</strong> Alumínio forjado com revestimento mineral (pó de granito e cerâmica), alças em baquelite ou silicone e sem PFOA.</p>
+<p><strong>Material:</strong> alumínio forjado com revestimento mineral de granito e cerâmica, sem PFOA.</p>
 
-<p><strong>Composição:</strong> Kit de 7 peças com caçarolas, panelas, frigideira e wok.</p>
+<p><strong>Composição:</strong> 7 peças: caçarolas, panelas, frigideira e wok.</p>
 
-<p><strong>Características:</strong> Fundo difusor, estrutura leve, revestimento antiaderente e limpeza fácil.</p>
+<p><strong>Características:</strong> leve, antiaderente e fácil de limpar.</p>
 
-<p><strong>Compatibilidade:</strong> Fogões a gás, elétricos e de indução.</p>
-
-<p><strong>Cura:</strong> Não necessita de cura.</p>
+<p><strong>Compatibilidade:</strong> gás, elétrico e indução.</p>
 
 <p class="life">Vida útil estimada: 3 a 6 anos.</p>
 
-<p class="warning">Cuidados: evite utensílios metálicos. Prefira silicone ou madeira para preservar o revestimento.</p>
+<p class="warning">Cuidados: prefira utensílios de silicone ou madeira.</p>
+
+<div class="price">R$ 699,90</div>
+
+<button class="add-button" onclick="addProduct('kit-mineral')">Adicionar kit ao carrinho</button>
 
 </div>
 
@@ -340,27 +228,27 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">
-
-<img src="/images/IMG_1468.png" alt="Kit Popular Básico">
-
-</div>
+<div class="photo"><img src="/images/IMG_1468.png" alt="Kit Popular Básico"></div>
 
 <div class="card-content">
 
-<h3>3. Kit Popular Básico</h3>
+<h3>Kit Popular Básico</h3>
 
-<p><strong>Material:</strong> Alumínio comum, revestimento antiaderente simples, alças plásticas resistentes e tampas de vidro.</p>
+<p><strong>Material:</strong> alumínio comum, revestimento antiaderente, alças plásticas e tampas de vidro.</p>
 
-<p><strong>Composição:</strong> Kit de 5 peças.</p>
+<p><strong>Composição:</strong> 5 peças.</p>
 
-<p><strong>Características:</strong> Leve, prático e indicado para apartamentos e uso diário.</p>
+<p><strong>Características:</strong> leve, prático e indicado para uso diário.</p>
 
-<p><strong>Compatibilidade:</strong> Fogões a gás e elétricos.</p>
+<p><strong>Compatibilidade:</strong> gás e elétrico.</p>
 
 <p class="life">Vida útil estimada: 2 a 4 anos.</p>
 
-<p class="warning">Cuidados: evite fogo alto e verifique as orientações do fabricante para lavagem. O antiaderente pode desgastar com o tempo.</p>
+<p class="warning">Cuidados: evite fogo alto e preserve o antiaderente.</p>
+
+<div class="price">R$ 349,90</div>
+
+<button class="add-button" onclick="addProduct('kit-popular')">Adicionar kit ao carrinho</button>
 
 </div>
 
@@ -368,47 +256,31 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">
-
-<img src="/images/IMG_1467.png" alt="Kit Premium Sofisticado">
-
-</div>
+<div class="photo"><img src="/images/IMG_1467.png" alt="Kit Premium Sofisticado"></div>
 
 <div class="card-content">
 
-<h3>4. Kit Premium Sofisticado</h3>
+<h3>Kit Premium Sofisticado</h3>
 
-<p><strong>Material:</strong> Alumínio fundido espesso, revestimento cerâmico mineral de alta performance, alças em aço inox e acabamento premium.</p>
+<p><strong>Material:</strong> alumínio fundido espesso, revestimento cerâmico mineral e alças em aço inox.</p>
 
-<p><strong>Composição:</strong> Kit completo de 8 ou 10 peças.</p>
+<p><strong>Composição:</strong> 8 peças: caçarolas, panelas, frigideira e wok.</p>
 
-<p><strong>Características:</strong> Fundo triplo, distribuição de calor e design moderno para mesa posta.</p>
+<p><strong>Características:</strong> fundo triplo, distribuição de calor e design premium.</p>
 
-<p><strong>Compatibilidade:</strong> Indução total.</p>
+<p><strong>Compatibilidade:</strong> indução total.</p>
 
 <p class="life">Vida útil estimada: 5 a 10 anos.</p>
 
-<p class="warning">Cuidados: evite superaquecimento com a panela vazia e preserve o revestimento.</p>
+<p class="warning">Cuidados: evite superaquecimento com a panela vazia.</p>
+
+<div class="price">R$ 1.399,90</div>
+
+<button class="add-button" onclick="addProduct('kit-premium')">Adicionar kit ao carrinho</button>
 
 </div>
 
 </article>
-
-</div>
-
-</section>
-
-<section class="section" id="materiais">
-
-<h2>Materiais e cuidados</h2>
-
-<p class="intro">Cada linha possui uma composição diferente. Consulte a ficha técnica do modelo escolhido antes de utilizar ou limpar sua panela.</p>
-
-<div class="notice">
-
-<strong>Pedra-sabão maciça não é o mesmo que revestimento mineral.</strong>
-
-<p>A pedra-sabão é uma pedra natural. Já os kits mineral, popular e premium utilizam estruturas de alumínio com diferentes tipos de revestimento.</p>
 
 </div>
 
@@ -416,73 +288,75 @@ nav a{margin:3px 5px;font-size:13px}
 
 <section class="section" id="adicionais">
 
-<h2>Complete sua cozinha</h2>
+<h2>Monte seu próprio conjunto</h2>
 
-<p class="intro">Além dos quatro kits, você poderá adicionar produtos individuais à sua compra, conforme a disponibilidade.</p>
+<p class="intro">Escolha peças individuais para complementar sua cozinha. Os descontos progressivos são aplicados somente às peças adicionais quando houver pelo menos um kit no carrinho.</p>
 
-<div class="extra">
+<h3>Pedra-Sabão Artesanal</h3>
 
-<div>Panelas individuais</div>
+<div class="products" id="pedra-products"></div>
 
-<div>Frigideiras</div>
+<h3>Mineral / Granito Moderno</h3>
 
-<div>Grelhas</div>
+<div class="products" id="mineral-products"></div>
 
-<div>Tampas</div>
+<h3>Popular Básico</h3>
 
-<div>Acessórios</div>
+<div class="products" id="popular-products"></div>
 
-</div>
+<h3>Premium Sofisticado</h3>
 
-<p class="intro">Os itens adicionais participantes poderão gerar descontos progressivos quando comprados junto com um dos quatro kits.</p>
+<div class="products" id="premium-products"></div>
 
 </section>
 
-<section class="section" id="promocoes">
+<section class="section" id="carrinho">
 
-<h2>Promoção progressiva</h2>
+<h2>Seu carrinho</h2>
 
-<p class="intro">Compre pelo menos um dos quatro kits e adicione mais itens participantes para conquistar descontos maiores.</p>
+<p class="intro">Confira seus produtos, quantidades, descontos e valor total.</p>
 
-<div class="promo">
+<div class="cart-area">
 
-<h3>Complete seu kit e economize!</h3>
+<h3>CASA DA PEDRA — Meu pedido</h3>
 
-<div class="promo-row">
+<div id="cart-items" class="cart-empty">Seu carrinho está vazio.</div>
 
-<span>Kit + 1 item adicional</span>
+<div class="summary">
 
-<span class="discount">5% OFF</span>
+<p><span>Valor dos kits:</span><strong id="kit-total">R$ 0,00</strong></p>
 
-</div>
+<p><span>Peças adicionais:</span><strong id="extra-total">R$ 0,00</strong></p>
 
-<div class="promo-row">
+<p><span>Desconto:</span><strong id="discount-total">R$ 0,00</strong></p>
 
-<span>Kit + 2 itens adicionais</span>
+<p class="total"><span>Total:</span><span id="grand-total">R$ 0,00</span></p>
 
-<span class="discount">10% OFF</span>
-
-</div>
-
-<div class="promo-row">
-
-<span>Kit + 3 itens adicionais</span>
-
-<span class="discount">15% OFF</span>
+<p class="discount-note" id="discount-message">Adicione um kit e peças adicionais para desbloquear descontos progressivos.</p>
 
 </div>
 
-<div class="promo-row">
-
-<span>Kit + 4 ou mais itens adicionais</span>
-
-<span class="discount">20% OFF</span>
+<button class="buy-button" onclick="continuePurchase()">Continuar compra</button>
 
 </div>
 
-</div>
+<div class="notice">
 
-<p class="intro">A promoção depende da compra de pelo menos um dos quatro kits e da inclusão de itens adicionais participantes. Os descontos serão aplicados conforme as condições da oferta.</p>
+<strong>Como funciona a promoção?</strong>
+
+<p>É necessário adicionar pelo menos um dos quatro kits ao carrinho.</p>
+
+<p>1 peça adicional: 5% de desconto.</p>
+
+<p>2 peças adicionais: 10% de desconto.</p>
+
+<p>3 peças adicionais: 15% de desconto.</p>
+
+<p>4 ou mais peças adicionais: 20% de desconto.</p>
+
+<p><strong>O desconto é calculado somente sobre as peças adicionais, nunca sobre o valor dos kits.</strong></p>
+
+</div>
 
 </section>
 
@@ -493,6 +367,294 @@ nav a{margin:3px 5px;font-size:13px}
 <p>Elegância, tradição e cuidado para sua cozinha.</p>
 
 </footer>
+
+<script>
+
+const products = {
+
+"kit-pedra": {name:"Kit Pedra-Sabão Artesanal Maciça",price:1250,type:"kit"},
+
+"kit-mineral": {name:"Kit Mineral / Granito Moderno",price:699.90,type:"kit"},
+
+"kit-popular": {name:"Kit Popular Básico",price:349.90,type:"kit"},
+
+"kit-premium": {name:"Kit Premium Sofisticado",price:1399.90,type:"kit"},
+
+"pedra-2l": {name:"Pedra-Sabão — Panela 2L",price:280,type:"extra"},
+
+"pedra-3l": {name:"Pedra-Sabão — Panela 3L",price:330,type:"extra"},
+
+"pedra-4l": {name:"Pedra-Sabão — Panela 4L",price:380,type:"extra"},
+
+"pedra-frigideira": {name:"Pedra-Sabão — Frigideira 24cm",price:260,type:"extra"},
+
+"mineral-c16": {name:"Mineral — Caçarola 16cm",price:95,type:"extra"},
+
+"mineral-c20": {name:"Mineral — Caçarola 20cm",price:120,type:"extra"},
+
+"mineral-c24": {name:"Mineral — Caçarola 24cm",price:145,type:"extra"},
+
+"mineral-p18": {name:"Mineral — Panela 18cm",price:90,type:"extra"},
+
+"mineral-p22": {name:"Mineral — Panela 22cm",price:115,type:"extra"},
+
+"mineral-f24": {name:"Mineral — Frigideira 24cm",price:110,type:"extra"},
+
+"mineral-w28": {name:"Mineral — Wok 28cm",price:145,type:"extra"},
+
+"popular-p16": {name:"Popular — Panela 16cm",price:45,type:"extra"},
+
+"popular-p18": {name:"Popular — Panela 18cm",price:55,type:"extra"},
+
+"popular-p20": {name:"Popular — Panela 20cm",price:65,type:"extra"},
+
+"popular-c22": {name:"Popular — Caçarola 22cm",price:75,type:"extra"},
+
+"popular-f22": {name:"Popular — Frigideira 22cm",price:60,type:"extra"},
+
+"premium-c16": {name:"Premium — Caçarola 16cm",price:160,type:"extra"},
+
+"premium-c20": {name:"Premium — Caçarola 20cm",price:190,type:"extra"},
+
+"premium-c24": {name:"Premium — Caçarola 24cm",price:220,type:"extra"},
+
+"premium-c28": {name:"Premium — Caçarola 28cm",price:250,type:"extra"},
+
+"premium-p18": {name:"Premium — Panela 18cm",price:150,type:"extra"},
+
+"premium-p22": {name:"Premium — Panela 22cm",price:180,type:"extra"},
+
+"premium-f24": {name:"Premium — Frigideira 24cm",price:190,type:"extra"},
+
+"premium-w28": {name:"Premium — Wok 28cm",price:230,type:"extra"}
+
+};
+
+const cart = {};
+
+function money(value){
+
+ return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+}
+
+function renderProducts(){
+
+ const groups = {
+
+  "pedra-products":["pedra-2l","pedra-3l","pedra-4l","pedra-frigideira"],
+
+  "mineral-products":["mineral-c16","mineral-c20","mineral-c24","mineral-p18","mineral-p22","mineral-f24","mineral-w28"],
+
+  "popular-products":["popular-p16","popular-p18","popular-p20","popular-c22","popular-f22"],
+
+  "premium-products":["premium-c16","premium-c20","premium-c24","premium-c28","premium-p18","premium-p22","premium-f24","premium-w28"]
+
+ };
+
+ Object.entries(groups).forEach(([container,ids])=>{
+
+  document.getElementById(container).innerHTML = ids.map(id=>{
+
+   const p=products[id];
+
+   return `<div class="product">
+
+    <h3>${p.name}</h3>
+
+    <div class="price">${money(p.price)}</div>
+
+    <button class="add-button" onclick="addProduct('${id}')">Adicionar peça</button>
+
+   </div>`;
+
+  }).join("");
+
+ });
+
+}
+
+function addProduct(id){
+
+ if(!products[id])return;
+
+ cart[id]=(cart[id]||0)+1;
+
+ renderCart();
+
+ document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
+
+}
+
+function changeQuantity(id,change){
+
+ if(!cart[id])return;
+
+ cart[id]+=change;
+
+ if(cart[id]<=0)delete cart[id];
+
+ renderCart();
+
+}
+
+function removeProduct(id){
+
+ delete cart[id];
+
+ renderCart();
+
+}
+
+function renderCart(){
+
+ const container=document.getElementById("cart-items");
+
+ const ids=Object.keys(cart);
+
+ if(ids.length===0){
+
+  container.className="cart-empty";
+
+  container.innerHTML="Seu carrinho está vazio.";
+
+ }else{
+
+  container.className="";
+
+  container.innerHTML=ids.map(id=>{
+
+   const p=products[id];
+
+   return `<div class="cart-item">
+
+    <div>
+
+     <strong>${p.name}</strong>
+
+     <small>${money(p.price)} por unidade</small>
+
+     <button class="remove" onclick="removeProduct('${id}')">Remover</button>
+
+    </div>
+
+    <div class="quantity">
+
+     <button onclick="changeQuantity('${id}',-1)">−</button>
+
+     <strong>${cart[id]}</strong>
+
+     <button onclick="changeQuantity('${id}',1)">+</button>
+
+    </div>
+
+   </div>`;
+
+  }).join("");
+
+ }
+
+ let kitTotal=0;
+
+ let extraTotal=0;
+
+ let extraCount=0;
+
+ let hasKit=false;
+
+ ids.forEach(id=>{
+
+  const p=products[id];
+
+  const subtotal=p.price*cart[id];
+
+  if(p.type==="kit"){
+
+   kitTotal+=subtotal;
+
+   hasKit=true;
+
+  }else{
+
+   extraTotal+=subtotal;
+
+   extraCount+=cart[id];
+
+  }
+
+ });
+
+ let rate=0;
+
+ if(hasKit){
+
+  if(extraCount===1)rate=0.05;
+
+  else if(extraCount===2)rate=0.10;
+
+  else if(extraCount===3)rate=0.15;
+
+  else if(extraCount>=4)rate=0.20;
+
+ }
+
+ const discount=extraTotal*rate;
+
+ const total=kitTotal+extraTotal-discount;
+
+ document.getElementById("kit-total").textContent=money(kitTotal);
+
+ document.getElementById("extra-total").textContent=money(extraTotal);
+
+ document.getElementById("discount-total").textContent="- "+money(discount);
+
+ document.getElementById("grand-total").textContent=money(total);
+
+ let message="";
+
+ if(!hasKit && extraCount>0){
+
+  message="Adicione pelo menos um kit para liberar os descontos nas peças adicionais.";
+
+ }else if(hasKit && extraCount===0){
+
+  message="Adicione peças individuais para ganhar descontos progressivos.";
+
+ }else if(hasKit){
+
+  message=`Você ganhou ${rate*100}% de desconto nas peças adicionais!`;
+
+ }else{
+
+  message="Adicione um kit e peças adicionais para desbloquear descontos progressivos.";
+
+ }
+
+ document.getElementById("discount-message").textContent=message;
+
+}
+
+function continuePurchase(){
+
+ const ids=Object.keys(cart);
+
+ if(ids.length===0){
+
+  alert("Adicione produtos ao carrinho antes de continuar.");
+
+  return;
+
+ }
+
+ alert("Seu carrinho está pronto! A próxima etapa será integrar o endereço de entrega, o frete e o pagamento PIX.");
+
+}
+
+renderProducts();
+
+renderCart();
+
+</script>
 
 </body>
 

@@ -12,6 +12,8 @@
 
 <title>Casa da Pedra — Panelas e Tradições</title>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+
 <style>
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -624,549 +626,575 @@ const PENDING_MESSAGE =
 
 function money(value){
 
- return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
 }
 
 function exceedsPromotionLimit(total){
 
- return Math.round(total * 100) > MAX_PIX * 100;
+return Math.round(total * 100) > MAX_PIX * 100;
 
 }
 
 function renderProducts(){
 
- const groups = {
+const groups = {
 
-  "pedra-products":["pedra-2l","pedra-3l","pedra-4l","pedra-frigideira"],
+"pedra-products":["pedra-2l","pedra-3l","pedra-4l","pedra-frigideira"],
 
-  "mineral-products":["mineral-c16","mineral-c20","mineral-c24","mineral-p18","mineral-p22","mineral-f24","mineral-w28"],
+"mineral-products":["mineral-c16","mineral-c20","mineral-c24","mineral-p18","mineral-p22","mineral-f24","mineral-w28"],
 
-  "popular-products":["popular-p16","popular-p18","popular-p20","popular-c22","popular-f22"],
+"popular-products":["popular-p16","popular-p18","popular-p20","popular-c22","popular-f22"],
 
-  "premium-products":["premium-c16","premium-c20","premium-c24","premium-c28","premium-p18","premium-p22","premium-f24","premium-w28"]
+"premium-products":["premium-c16","premium-c20","premium-c24","premium-c28","premium-p18","premium-p22","premium-f24","premium-w28"]
 
- };
+};
 
- Object.entries(groups).forEach(([container,ids])=>{
+Object.entries(groups).forEach(([container,ids])=>{
 
-  document.getElementById(container).innerHTML = ids.map(id=>{
+document.getElementById(container).innerHTML = ids.map(id=>{
 
-   const p=products[id];
+const p=products[id];
 
-   return `<div class="product">
+return `<div class="product">
 
-    <h3>${p.name}</h3>
+<h3>${p.name}</h3>
 
-    <div class="price">${money(p.price)}</div>
+<div class="price">${money(p.price)}</div>
 
-    <button class="add-button" onclick="addProduct('${id}')">Adicionar peça</button>
+<button class="add-button" onclick="addProduct('${id}')">Adicionar peça</button>
 
-   </div>`;
+</div>`;
 
-  }).join("");
+}).join("");
 
- });
+});
 
 }
 
 function addProduct(id){
 
- if(!products[id])return;
+if(!products[id])return;
 
- cart[id]=(cart[id]||0)+1;
+cart[id]=(cart[id]||0)+1;
 
- renderCart();
+renderCart();
 
- document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
+document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
 
 }
 
 function changeQuantity(id,change){
 
- if(!cart[id])return;
+if(!cart[id])return;
 
- cart[id]+=change;
+cart[id]+=change;
 
- if(cart[id]<=0)delete cart[id];
+if(cart[id]<=0)delete cart[id];
 
- renderCart();
+renderCart();
 
 }
 
 function removeProduct(id){
 
- delete cart[id];
+delete cart[id];
 
- renderCart();
+renderCart();
 
 }
 
 function calculateTotals(){
 
- let kitTotal=0;
+let kitTotal=0;
 
- let extraTotal=0;
+let extraTotal=0;
 
- let extraCount=0;
+let extraCount=0;
 
- let hasKit=false;
+let hasKit=false;
 
- Object.keys(cart).forEach(id=>{
+Object.keys(cart).forEach(id=>{
 
-  const p=products[id];
+const p=products[id];
 
-  const subtotal=p.price*cart[id];
+const subtotal=p.price*cart[id];
 
-  if(p.type==="kit"){
+if(p.type==="kit"){
 
-   kitTotal+=subtotal;
+kitTotal+=subtotal;
 
-   hasKit=true;
+hasKit=true;
 
-  }else{
+}else{
 
-   extraTotal+=subtotal;
+extraTotal+=subtotal;
 
-   extraCount+=cart[id];
+extraCount+=cart[id];
 
-  }
+}
 
- });
+});
 
- let rate=0;
+let rate=0;
 
- if(hasKit){
+if(hasKit){
 
-  if(extraCount===1)rate=0.05;
+if(extraCount===1)rate=0.05;
 
-  else if(extraCount===2)rate=0.10;
+else if(extraCount===2)rate=0.10;
 
-  else if(extraCount===3)rate=0.15;
+else if(extraCount===3)rate=0.15;
 
-  else if(extraCount>=4)rate=0.20;
+else if(extraCount>=4)rate=0.20;
 
- }
+}
 
- const discount=extraTotal*rate;
+const discount=extraTotal*rate;
 
- const total=kitTotal+extraTotal-discount;
+const total=kitTotal+extraTotal-discount;
 
- return {kitTotal,extraTotal,extraCount,hasKit,rate,discount,total};
+return {kitTotal,extraTotal,extraCount,hasKit,rate,discount,total};
 
 }
 
 function renderCart(){
 
- const container=document.getElementById("cart-items");
+const container=document.getElementById("cart-items");
 
- const ids=Object.keys(cart);
+const ids=Object.keys(cart);
 
- if(ids.length===0){
+if(ids.length===0){
 
-  container.className="cart-empty";
+container.className="cart-empty";
 
-  container.innerHTML="Seu carrinho está vazio.";
+container.innerHTML="Seu carrinho está vazio.";
 
- }else{
+}else{
 
-  container.className="";
+container.className="";
 
-  container.innerHTML=ids.map(id=>{
+container.innerHTML=ids.map(id=>{
 
-   const p=products[id];
+const p=products[id];
 
-   return `<div class="cart-item">
+return `<div class="cart-item">
 
-    <div>
+<div>
 
-     <strong>${p.name}</strong>
+<strong>${p.name}</strong>
 
-     <small>${money(p.price)} por unidade</small>
+<small>${money(p.price)} por unidade</small>
 
-     <button class="remove" onclick="removeProduct('${id}')">Remover</button>
+<button class="remove" onclick="removeProduct('${id}')">Remover</button>
 
-    </div>
+</div>
 
-    <div class="quantity">
+<div class="quantity">
 
-     <button onclick="changeQuantity('${id}',-1)">−</button>
+<button onclick="changeQuantity('${id}',-1)">−</button>
 
-     <strong>${cart[id]}</strong>
+<strong>${cart[id]}</strong>
 
-     <button onclick="changeQuantity('${id}',1)">+</button>
+<button onclick="changeQuantity('${id}',1)">+</button>
 
-    </div>
+</div>
 
-   </div>`;
+</div>`;
 
-  }).join("");
+}).join("");
 
- }
+}
 
- const t=calculateTotals();
+const t=calculateTotals();
 
- document.getElementById("kit-total").textContent=money(t.kitTotal);
+document.getElementById("kit-total").textContent=money(t.kitTotal);
 
- document.getElementById("extra-total").textContent=money(t.extraTotal);
+document.getElementById("extra-total").textContent=money(t.extraTotal);
 
- document.getElementById("discount-total").textContent="- "+money(t.discount);
+document.getElementById("discount-total").textContent="- "+money(t.discount);
 
- document.getElementById("grand-total").textContent=money(t.total);
+document.getElementById("grand-total").textContent=money(t.total);
 
- document.getElementById("checkout-total").textContent=money(t.total);
+document.getElementById("checkout-total").textContent=money(t.total);
 
- let message="";
+let message="";
 
- if(exceedsPromotionLimit(t.total)){
+if(exceedsPromotionLimit(t.total)){
 
-  message="Seu pedido ultrapassou R$ 1.000,00. A promoção é válida somente para compras de até R$ 1.000,00.";
+message="Seu pedido ultrapassou R$ 1.000,00. A promoção é válida somente para compras de até R$ 1.000,00.";
 
- }else if(!t.hasKit && t.extraCount>0){
+}else if(!t.hasKit && t.extraCount>0){
 
-  message="Adicione pelo menos um kit para liberar os descontos nas peças adicionais.";
+message="Adicione pelo menos um kit para liberar os descontos nas peças adicionais.";
 
- }else if(t.hasKit && t.extraCount===0){
+}else if(t.hasKit && t.extraCount===0){
 
-  message="Adicione peças individuais para ganhar descontos progressivos.";
+message="Adicione peças individuais para ganhar descontos progressivos.";
 
- }else if(t.hasKit){
+}else if(t.hasKit){
 
-  message=`Você ganhou ${t.rate*100}% de desconto nas peças adicionais!`;
+message=`Você ganhou ${t.rate*100}% de desconto nas peças adicionais!`;
 
- }else{
+}else{
 
-  message="Adicione um kit e peças adicionais para desbloquear descontos progressivos.";
+message="Adicione um kit e peças adicionais para desbloquear descontos progressivos.";
 
- }
+}
 
- document.getElementById("discount-message").textContent=message;
+document.getElementById("discount-message").textContent=message;
 
 }
 
 function continuePurchase(){
 
- if(Object.keys(cart).length===0){
+if(Object.keys(cart).length===0){
 
-  alert("Adicione produtos ao carrinho antes de continuar.");
+alert("Adicione produtos ao carrinho antes de continuar.");
 
-  return;
+return;
 
- }
+}
 
- const totals=calculateTotals();
+const totals=calculateTotals();
 
- if(exceedsPromotionLimit(totals.total)){
+if(exceedsPromotionLimit(totals.total)){
 
-  alert(promotionLimitMessage);
+alert(promotionLimitMessage);
 
-  return;
+return;
 
- }
+}
 
- document.getElementById("checkout").style.display="block";
+document.getElementById("checkout").style.display="block";
 
- document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 
 }
 
 function digits(value){
 
- return String(value||"").replace(/\D/g,"");
+return String(value||"").replace(/\D/g,"");
 
 }
 
 function getCustomer(){
 
- return {
+return {
 
-  name:document.getElementById("customer-name").value.trim(),
+name:document.getElementById("customer-name").value.trim(),
 
-  email:document.getElementById("customer-email").value.trim(),
+email:document.getElementById("customer-email").value.trim(),
 
-  phone:digits(document.getElementById("customer-phone").value),
+phone:digits(document.getElementById("customer-phone").value),
 
-  document:digits(document.getElementById("customer-document").value)
+document:digits(document.getElementById("customer-document").value)
 
- };
+};
 
 }
 
 function getAddress(){
 
- return {
+return {
 
-  cep:digits(document.getElementById("address-cep").value),
+cep:digits(document.getElementById("address-cep").value),
 
-  street:document.getElementById("address-street").value.trim(),
+street:document.getElementById("address-street").value.trim(),
 
-  number:document.getElementById("address-number").value.trim(),
+number:document.getElementById("address-number").value.trim(),
 
-  complement:document.getElementById("address-complement").value.trim(),
+complement:document.getElementById("address-complement").value.trim(),
 
-  neighborhood:document.getElementById("address-neighborhood").value.trim(),
+neighborhood:document.getElementById("address-neighborhood").value.trim(),
 
-  city:document.getElementById("address-city").value.trim(),
+city:document.getElementById("address-city").value.trim(),
 
-  state:document.getElementById("address-state").value.trim().toUpperCase()
+state:document.getElementById("address-state").value.trim().toUpperCase()
 
- };
+};
 
 }
 
 async function createPix(){
 
- const button=document.getElementById("generate-pix");
+const button=document.getElementById("generate-pix");
 
- const message=document.getElementById("checkout-message");
+const message=document.getElementById("checkout-message");
 
- if(Object.keys(cart).length===0){
+if(Object.keys(cart).length===0){
 
-  message.textContent="Seu carrinho está vazio.";
+message.textContent="Seu carrinho está vazio.";
 
-  return;
-
- }
-
- const totals=calculateTotals();
-
- if(exceedsPromotionLimit(totals.total)){
-
-  message.textContent=promotionLimitMessage;
-
-  return;
-
- }
-
- const customer=getCustomer();
-
- const address=getAddress();
-
- if(!customer.name || !customer.email || !customer.phone || !customer.document){
-
-  message.textContent="Preencha todos os dados do cliente.";
-
-  return;
-
- }
-
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)){
-
-  message.textContent="Informe um e-mail válido.";
-
-  return;
-
- }
-
- if(customer.phone.length<10 || customer.phone.length>13){
-
-  message.textContent="Confira o telefone com DDD.";
-
-  return;
-
- }
-
- if(customer.document.length!==11){
-
-  message.textContent="Informe um CPF com 11 números.";
-
-  return;
-
- }
-
- if(address.cep.length!==8 || !address.street || !address.number ||
-
-    !address.neighborhood || !address.city || address.state.length!==2){
-
-  message.textContent="Confira o endereço. Preencha CEP, rua, número, bairro, cidade e UF.";
-
-  return;
-
- }
-
- const cartData=Object.entries(cart).map(([id,quantity])=>({id,quantity}));
-
- button.disabled=true;
-
- button.textContent="Gerando PIX...";
-
- message.textContent="Aguarde enquanto preparamos seu pagamento.";
-
- try{
-
-  const response=await fetch("/criar-pix",{
-
-   method:"POST",
-
-   headers:{"Content-Type":"application/json"},
-
-   body:JSON.stringify({cart:cartData,customer,address})
-
-  });
-
-  const data=await response.json();
-
-  if(!response.ok || !data.success){
-
-   throw new Error(data.error || data.message || "Não foi possível gerar o PIX.");
-
-  }
-
-  currentOrderId=data.order_id;
-
-  showPix(data);
-
- }catch(error){
-
-  message.textContent=error.message || "Erro ao gerar PIX. Tente novamente.";
-
- }finally{
-
-  button.disabled=false;
-
-  button.textContent="Gerar PIX dos produtos";
-
- }
+return;
 
 }
 
-function showPix(data){
+const totals=calculateTotals();
 
- const box=document.getElementById("pix-box");
+if(exceedsPromotionLimit(totals.total)){
 
- const image=document.getElementById("pix-image");
+message.textContent=promotionLimitMessage;
 
- const code=document.getElementById("pix-copy-code");
+return;
 
- document.getElementById("checkout-message").textContent="";
+}
 
- box.style.display="block";
+const customer=getCustomer();
 
- const qr=data.qrcode||"";
+const address=getAddress();
 
- if(qr){
+if(!customer.name || !customer.email || !customer.phone || !customer.document){
 
-  image.src=qr.startsWith("data:") || qr.startsWith("http")
+message.textContent="Preencha todos os dados do cliente.";
 
-   ? qr
+return;
 
-   : "data:image/png;base64,"+qr;
+}
 
-  image.style.display="block";
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)){
 
- }else{
+message.textContent="Informe um e-mail válido.";
 
-  image.style.display="none";
+return;
 
- }
+}
 
- code.textContent=data.copy_paste||"";
+if(customer.phone.length<10 || customer.phone.length>13){
 
- document.getElementById("payment-status").textContent=PENDING_MESSAGE;
+message.textContent="Confira o telefone com DDD.";
 
- box.scrollIntoView({behavior:"smooth"});
+return;
 
- if(paymentCheckTimer)clearTimeout(paymentCheckTimer);
+}
 
- checkPayment();
+if(customer.document.length!==11){
+
+message.textContent="Informe um CPF com 11 números.";
+
+return;
+
+}
+
+if(address.cep.length!==8 || !address.street || !address.number ||
+
+!address.neighborhood || !address.city || address.state.length!==2){
+
+message.textContent="Confira o endereço. Preencha CEP, rua, número, bairro, cidade e UF.";
+
+return;
+
+}
+
+const cartData=Object.entries(cart).map(([id,quantity])=>({id,quantity}));
+
+button.disabled=true;
+
+button.textContent="Gerando PIX...";
+
+message.textContent="Aguarde enquanto preparamos seu pagamento.";
+
+try{
+
+const response=await fetch("/criar-pix",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({cart:cartData,customer,address})
+
+});
+
+const data=await response.json();
+
+if(!response.ok || !data.success){
+
+throw new Error(data.error || data.message || "Não foi possível gerar o PIX.");
+
+}
+
+currentOrderId=data.order_id;
+
+await showPix(data);
+
+}catch(error){
+
+message.textContent=error.message || "Erro ao gerar PIX. Tente novamente.";
+
+}finally{
+
+button.disabled=false;
+
+button.textContent="Gerar PIX dos produtos";
+
+}
+
+}
+
+// Gera a imagem do QR Code usando o código PIX copia e cola.
+
+async function showPix(data){
+
+const box=document.getElementById("pix-box");
+
+const image=document.getElementById("pix-image");
+
+const code=document.getElementById("pix-copy-code");
+
+const pixCode=data.copy_paste || "";
+
+document.getElementById("checkout-message").textContent="";
+
+box.style.display="block";
+
+code.textContent=pixCode;
+
+image.style.display="none";
+
+image.removeAttribute("src");
+
+if(pixCode && window.QRCode){
+
+try{
+
+const qrImage=await QRCode.toDataURL(pixCode,{
+
+width:320,
+
+margin:2,
+
+errorCorrectionLevel:"M"
+
+});
+
+image.src=qrImage;
+
+image.style.display="block";
+
+}catch(error){
+
+console.error("Erro ao gerar QR Code:",error);
+
+}
+
+}else{
+
+const originalQR=data.qrcode || "";
+
+if(originalQR){
+
+image.src=originalQR.startsWith("data:") || originalQR.startsWith("http")
+
+? originalQR
+
+: "data:image/png;base64,"+originalQR;
+
+image.style.display="block";
+
+}
+
+}
+
+document.getElementById("payment-status").textContent=PENDING_MESSAGE;
+
+box.scrollIntoView({behavior:"smooth"});
+
+if(paymentCheckTimer)clearTimeout(paymentCheckTimer);
+
+checkPayment();
 
 }
 
 async function copyPix(){
 
- const code=document.getElementById("pix-copy-code").textContent;
+const code=document.getElementById("pix-copy-code").textContent;
 
- if(!code){
+if(!code){
 
-  alert("Código PIX não disponível.");
+alert("Código PIX não disponível.");
 
-  return;
+return;
 
- }
+}
 
- try{
+try{
 
-  await navigator.clipboard.writeText(code);
+await navigator.clipboard.writeText(code);
 
-  alert("Código PIX copiado!");
+alert("Código PIX copiado!");
 
- }catch(error){
+}catch(error){
 
-  alert("Não foi possível copiar automaticamente. Selecione e copie o código.");
+alert("Não foi possível copiar automaticamente. Selecione e copie o código.");
 
- }
+}
 
 }
 
 async function checkPayment(){
 
- if(!currentOrderId)return;
+if(!currentOrderId)return;
 
- try{
+try{
 
-  const response=await fetch("/pedido/"+encodeURIComponent(currentOrderId));
+const response=await fetch("/pedido/"+encodeURIComponent(currentOrderId));
 
-  const data=await response.json();
+const data=await response.json();
 
-  if(response.ok && data.status==="paid"){
+if(response.ok && data.status==="paid"){
 
-   document.getElementById("payment-status").textContent=
+document.getElementById("payment-status").textContent=
 
-    "Pagamento confirmado! Obrigado por comprar na Casa da Pedra.";
+"Pagamento confirmado! Obrigado por comprar na Casa da Pedra.";
 
-   return;
+return;
 
-  }
+}
 
-  if(response.ok && data.status==="expired"){
+if(response.ok && data.status==="expired"){
 
-   document.getElementById("payment-status").textContent=
+document.getElementById("payment-status").textContent=
 
-    "Este PIX expirou. Entre em contato com a loja para gerar outro pagamento.";
+"Este PIX expirou. Entre em contato com a loja para gerar outro pagamento.";
 
-   return;
+return;
 
-  }
+}
 
-  // Enquanto o pedido não for confirmado nem expirado,
+document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
-  // mantém a mensagem de aguardando pagamento.
+}catch(error){
 
-  document.getElementById("payment-status").textContent=PENDING_MESSAGE;
+document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
- }catch(error){
+}
 
-  // Uma falha temporária de consulta não altera o status do pedido.
-
-  document.getElementById("payment-status").textContent=PENDING_MESSAGE;
-
- }
-
- paymentCheckTimer=setTimeout(checkPayment,5000);
+paymentCheckTimer=setTimeout(checkPayment,5000);
 
 }
 
 document.getElementById("customer-document").addEventListener("input",function(){
 
- let v=digits(this.value).slice(0,11);
+let v=digits(this.value).slice(0,11);
 
- v=v.replace(/(\d{3})(\d)/,"$1.$2");
+v=v.replace(/(\d{3})(\d)/,"$1.$2");
 
- v=v.replace(/(\d{3})(\d)/,"$1.$2");
+v=v.replace(/(\d{3})(\d)/,"$1.$2");
 
- v=v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+v=v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 
- this.value=v;
+this.value=v;
 
 });
 
 document.getElementById("address-cep").addEventListener("input",function(){
 
- let v=digits(this.value).slice(0,8);
+let v=digits(this.value).slice(0,8);
 
- if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);
+if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);
 
- this.value=v;
+this.value=v;
 
 });
 

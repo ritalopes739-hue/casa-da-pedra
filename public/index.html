@@ -1032,7 +1032,7 @@ button.textContent="Gerar PIX dos produtos";
 
 }
 
-// Gera a imagem do QR Code usando o código PIX copia e cola.
+// QR CODE PIX AJUSTADO
 
 async function showPix(data){
 
@@ -1042,7 +1042,9 @@ const image=document.getElementById("pix-image");
 
 const code=document.getElementById("pix-copy-code");
 
-const pixCode=data.copy_paste || "";
+const pixCode=String(data.copy_paste || data.qrcode || "").trim();
+
+const originalQR=String(data.qrcode || "").trim();
 
 document.getElementById("checkout-message").textContent="";
 
@@ -1054,7 +1056,57 @@ image.style.display="none";
 
 image.removeAttribute("src");
 
-if(pixCode && window.QRCode){
+image.onload=null;
+
+image.onerror=null;
+
+if(!pixCode){
+
+document.getElementById("checkout-message").textContent=
+
+"A cobrança foi criada, mas o código PIX não foi recebido. Entre em contato com a loja.";
+
+return;
+
+}
+
+function generateFallback(){
+
+image.onload=function(){
+
+image.style.display="block";
+
+};
+
+image.onerror=function(){
+
+image.style.display="none";
+
+document.getElementById("checkout-message").textContent=
+
+"Não foi possível carregar a imagem do QR Code. Utilize o código PIX copia e cola.";
+
+};
+
+image.src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=2&data="+
+
+encodeURIComponent(pixCode);
+
+}
+
+// Se a CashinPay entregar uma imagem pronta, utiliza essa imagem.
+
+if(originalQR.startsWith("data:image/") || originalQR.startsWith("https://") || originalQR.startsWith("http://")){
+
+image.onload=function(){image.style.display="block";};
+
+image.onerror=function(){generateFallback();};
+
+image.src=originalQR;
+
+}else if(window.QRCode && typeof QRCode.toDataURL==="function"){
+
+// Caso contrário, gera o QR Code a partir do código PIX.
 
 try{
 
@@ -1068,31 +1120,23 @@ errorCorrectionLevel:"M"
 
 });
 
-image.src=qrImage;
+image.onload=function(){image.style.display="block";};
 
-image.style.display="block";
+image.onerror=function(){generateFallback();};
+
+image.src=qrImage;
 
 }catch(error){
 
 console.error("Erro ao gerar QR Code:",error);
 
+generateFallback();
+
 }
 
 }else{
 
-const originalQR=data.qrcode || "";
-
-if(originalQR){
-
-image.src=originalQR.startsWith("data:") || originalQR.startsWith("http")
-
-? originalQR
-
-: "data:image/png;base64,"+originalQR;
-
-image.style.display="block";
-
-}
+generateFallback();
 
 }
 

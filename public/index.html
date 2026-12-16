@@ -20,19 +20,43 @@ html{scroll-behavior:smooth}
 
 body{font-family:Georgia,serif;background:#f5f0e6;color:#211d18}
 
-header{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;border-bottom:3px solid #b18a42}
+header{
+
+background:#171512;color:#d8b56b;text-align:center;
+
+padding:30px 15px;border-bottom:3px solid #b18a42
+
+}
 
 header h1{font-size:30px;letter-spacing:3px}
 
 header p{margin-top:8px}
 
-nav{background:#252019;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
+nav{
 
-nav a{color:#f1dfb5;text-decoration:none;margin:0 9px;font-size:14px;display:inline-block;padding:4px}
+background:#252019;padding:16px;text-align:center;
+
+position:sticky;top:0;z-index:5
+
+}
+
+nav a{
+
+color:#f1dfb5;text-decoration:none;margin:0 9px;
+
+font-size:14px;display:inline-block;padding:4px
+
+}
 
 nav a:hover{color:#d8b56b}
 
-.hero{background:linear-gradient(135deg,#211c16,#59452b);color:#fff2d7;text-align:center;padding:85px 20px}
+.hero{
+
+background:linear-gradient(135deg,#211c16,#59452b);
+
+color:#fff2d7;text-align:center;padding:85px 20px
+
+}
 
 .hero h2{font-size:34px;margin-bottom:16px}
 
@@ -44,11 +68,43 @@ nav a:hover{color:#d8b56b}
 
 .intro{line-height:1.7;max-width:700px;margin:0 auto 30px}
 
-.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:30px auto}
+.kits{
 
-.card{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 5px 16px #00000012}
+display:grid;
 
-.photo{height:175px;background:linear-gradient(135deg,#28231c,#665239);display:flex;align-items:center;justify-content:center;color:#e4c783;text-align:center;padding:20px;font-size:18px;letter-spacing:1px}
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:22px;max-width:1100px;margin:30px auto
+
+}
+
+.card{
+
+background:#fffaf0;border:1px solid #c5a66b;
+
+border-radius:10px;overflow:hidden;text-align:left;
+
+box-shadow:0 5px 16px #00000012
+
+}
+
+.photo{
+
+height:220px;background:#28231c;
+
+display:flex;align-items:center;justify-content:center;
+
+overflow:hidden
+
+}
+
+.photo img{
+
+width:100%;height:100%;object-fit:contain;
+
+display:block
+
+}
 
 .card-content{padding:22px}
 
@@ -60,27 +116,95 @@ nav a:hover{color:#d8b56b}
 
 .card ul{padding-left:19px;font-size:14px;line-height:1.8;margin:10px 0}
 
-.life{border-top:1px solid #dfcfaa;margin-top:15px;padding-top:13px;color:#735326;font-weight:bold}
+.life{
 
-.warning{font-size:13px!important;color:#725c3c;background:#f4ead5;padding:12px;border-radius:6px}
+border-top:1px solid #dfcfaa;margin-top:15px;
 
-.notice{margin:25px auto;max-width:700px;padding:25px;border:1px solid #c5a66b;background:#fffaf0;border-radius:8px;line-height:1.7}
+padding-top:13px;color:#735326;font-weight:bold
 
-.promo{max-width:750px;margin:25px auto;background:#211d18;color:#f8edda;border:1px solid #b18a42;border-radius:10px;padding:25px;text-align:left}
+}
 
-.promo h3{text-align:center;color:#d8b56b;font-size:23px;margin-bottom:20px}
+.warning{
 
-.promo-row{display:flex;justify-content:space-between;gap:15px;padding:14px 5px;border-bottom:1px solid #655333}
+font-size:13px!important;color:#725c3c;
+
+background:#f4ead5;padding:12px;border-radius:6px
+
+}
+
+.notice{
+
+margin:25px auto;max-width:700px;padding:25px;
+
+border:1px solid #c5a66b;background:#fffaf0;
+
+border-radius:8px;line-height:1.7
+
+}
+
+.promo{
+
+max-width:750px;margin:25px auto;background:#211d18;
+
+color:#f8edda;border:1px solid #b18a42;
+
+border-radius:10px;padding:25px;text-align:left
+
+}
+
+.promo h3{
+
+text-align:center;color:#d8b56b;
+
+font-size:23px;margin-bottom:20px
+
+}
+
+.promo-row{
+
+display:flex;justify-content:space-between;
+
+gap:15px;padding:14px 5px;
+
+border-bottom:1px solid #655333
+
+}
 
 .promo-row:last-child{border:0}
 
-.discount{color:#e2c078;font-size:22px;font-weight:bold;white-space:nowrap}
+.discount{
 
-.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:800px;margin:25px auto}
+color:#e2c078;font-size:22px;
 
-.extra div{background:#fffaf0;border:1px solid #c5a66b;padding:18px;border-radius:8px}
+font-weight:bold;white-space:nowrap
 
-footer{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;font-size:13px;line-height:1.8}
+}
+
+.extra{
+
+display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+gap:12px;max-width:800px;margin:25px auto
+
+}
+
+.extra div{
+
+background:#fffaf0;border:1px solid #c5a66b;
+
+padding:18px;border-radius:8px
+
+}
+
+footer{
+
+background:#171512;color:#d8b56b;
+
+text-align:center;padding:30px 15px;
+
+font-size:13px;line-height:1.8
+
+}
 
 @media(max-width:600px){
 
@@ -93,6 +217,8 @@ header h1{font-size:25px}
 .section{padding:42px 14px}
 
 nav a{margin:3px 5px;font-size:13px}
+
+.photo{height:210px}
 
 }
 
@@ -142,7 +268,11 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">FOTO DO KIT PEDRA-SABÃO</div>
+<div class="photo">
+
+<img src="/images/IMG_1470.png" alt="Kit Pedra-Sabão Artesanal Maciça">
+
+</div>
 
 <div class="card-content">
 
@@ -180,7 +310,11 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">FOTO DO KIT MINERAL</div>
+<div class="photo">
+
+<img src="/images/IMG_1469.png" alt="Kit Mineral Granito Moderno">
+
+</div>
 
 <div class="card-content">
 
@@ -206,7 +340,11 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">FOTO DO KIT POPULAR</div>
+<div class="photo">
+
+<img src="/images/IMG_1468.png" alt="Kit Popular Básico">
+
+</div>
 
 <div class="card-content">
 
@@ -230,7 +368,11 @@ nav a{margin:3px 5px;font-size:13px}
 
 <article class="card">
 
-<div class="photo">FOTO DO KIT PREMIUM</div>
+<div class="photo">
+
+<img src="/images/IMG_1467.png" alt="Kit Premium Sofisticado">
+
+</div>
 
 <div class="card-content">
 

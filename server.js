@@ -2,17 +2,16 @@
 const express = require("express");
 const crypto = require("crypto");
 const path = require("path");
+const QRCode = require("qrcode");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 const orders = new Map();
 
-// Limites atuais da promoção e da CashinPay
 const MIN_PIX = 10;
 const MAX_PIX = 1000;
 
-// Catálogo oficial da loja
 const products = {
   "kit-pedra": { name: "Kit Pedra-Sabão Artesanal Maciça", price: 845.99, type: "kit" },
   "kit-mineral": { name: "Kit Mineral / Granito Moderno", price: 699.90, type: "kit" },
@@ -294,10 +293,8 @@ app.post("/criar-pix", async (req, res) => {
       });
     }
 
-    // O servidor calcula o valor usando o catálogo oficial.
     const orderData = calculateOrder(cart);
 
-    // Limite mínimo e máximo da cobrança PIX.
     if (orderData.total < MIN_PIX) {
       return res.status(400).json({
         error: "O valor mínimo por cobrança PIX é R$ 10,00."
@@ -359,6 +356,26 @@ app.post("/criar-pix", async (req, res) => {
       });
     }
 
+    // GERA A IMAGEM DO QR CODE NO PRÓPRIO SERVIDOR
+    const pixText = String(pix.copy_paste).trim();
+
+    let qrCodeImage;
+
+    try {
+      qrCodeImage = await QRCode.toDataURL(pixText, {
+        width: 400,
+        margin: 3,
+        errorCorrectionLevel: "M",
+        type: "image/png"
+      });
+    } catch (qrError) {
+      console.error("Erro ao gerar imagem QR Code:", qrError);
+
+      return res.status(500).json({
+        error: "Não foi possível gerar a imagem do QR Code. Tente novamente."
+      });
+    }
+
     const order = {
       id: orderId,
       transactionId,
@@ -396,7 +413,8 @@ app.post("/criar-pix", async (req, res) => {
       status: order.status,
       amount: order.total,
       qrcode: pix.qrcode,
-      copy_paste: pix.copy_paste
+      copy_paste: pixText,
+      qr_code_image: qrCodeImage
     });
 
   } catch (error) {
@@ -426,7 +444,7 @@ app.get("/pedido/:id", (req, res) => {
   });
 });
 
-// Iniciar servidor
+// INICIAR SERVIDOR
 app.listen(PORT, "0.0.0.0", () => {
   console.log("Servidor iniciado na porta " + PORT);
 });

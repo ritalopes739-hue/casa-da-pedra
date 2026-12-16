@@ -42,63 +42,13 @@ nav a{color:#f1dfb5;text-decoration:none;margin:0 8px;font-size:14px;display:inl
 
 .intro{line-height:1.7;max-width:750px;margin:0 auto 25px}
 
-/* SEÇÃO QUEM SOMOS */
-
-.about{
-
-background:#fffaf0;
-
-border:1px solid #c5a66b;
-
-border-radius:10px;
-
-max-width:850px;
-
-margin:25px auto;
-
-padding:30px;
-
-line-height:1.9;
-
-text-align:center;
-
-}
+.about{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;max-width:850px;margin:25px auto;padding:30px;line-height:1.9;text-align:center}
 
 .about p{margin-bottom:15px}
 
 .about p:last-child{margin-bottom:0}
 
-/* BOTÃO WHATSAPP */
-
-.whatsapp-button{
-
-position:fixed;
-
-right:18px;
-
-bottom:20px;
-
-z-index:100;
-
-background:#218c4a;
-
-color:white;
-
-text-decoration:none;
-
-padding:15px 20px;
-
-border-radius:40px;
-
-font-family:Arial,sans-serif;
-
-font-size:14px;
-
-font-weight:bold;
-
-box-shadow:0 4px 15px #0004;
-
-}
+.whatsapp-button{position:fixed;right:18px;bottom:20px;z-index:100;background:#218c4a;color:white;text-decoration:none;padding:15px 20px;border-radius:40px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;box-shadow:0 4px 15px #0004}
 
 .whatsapp-button:hover{background:#176b38}
 
@@ -216,17 +166,7 @@ nav a{margin:2px 4px;font-size:12px}
 
 .cart-item{flex-wrap:wrap}
 
-.whatsapp-button{
-
-right:12px;
-
-bottom:15px;
-
-padding:13px 16px;
-
-font-size:12px;
-
-}
+.whatsapp-button{right:12px;bottom:15px;padding:13px 16px;font-size:12px}
 
 }
 
@@ -266,39 +206,17 @@ font-size:12px;
 
 </section>
 
-<!-- QUEM SOMOS -->
-
 <section class="section" id="quem-somos">
 
 <h2>Quem somos</h2>
 
 <div class="about">
 
-<p>
+<p>Acreditamos que a cozinha é um dos lugares mais especiais da casa. Por isso, reunimos panelas e utensílios pensados para quem valoriza qualidade, beleza e praticidade no preparo das refeições.</p>
 
-Acreditamos que a cozinha é um dos lugares mais especiais da casa.
+<p>Nossa proposta é oferecer opções para diferentes estilos de cozinha, com kits especiais e produtos avulsos para você escolher o que combina com sua casa.</p>
 
-Por isso, reunimos panelas e utensílios pensados para quem valoriza
-
-qualidade, beleza e praticidade no preparo das refeições.
-
-</p>
-
-<p>
-
-Nossa proposta é oferecer opções para diferentes estilos de cozinha,
-
-com kits especiais e produtos avulsos para você escolher o que combina
-
-com sua casa.
-
-</p>
-
-<p>
-
-<strong>Casa da Pedra: tradição e cuidado em cada detalhe.</strong>
-
-</p>
+<p><strong>Casa da Pedra: tradição e cuidado em cada detalhe.</strong></p>
 
 </div>
 
@@ -598,7 +516,7 @@ com sua casa.
 
 <button class="secondary-button" onclick="copyPix()">Copiar código PIX</button>
 
-<div class="status-message" id="payment-status">Aguardando confirmação do pagamento...</div>
+<div class="status-message" id="payment-status">Aguardando pagamento...</div>
 
 </div>
 
@@ -612,11 +530,7 @@ com sua casa.
 
 </footer>
 
-<!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-
-<a
-
-class="whatsapp-button"
+<a class="whatsapp-button"
 
 href="https://wa.me/5567996096535?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Casa%20da%20Pedra%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
 
@@ -703,6 +617,10 @@ const cart = {};
 let currentOrderId = null;
 
 let paymentCheckTimer = null;
+
+const PENDING_MESSAGE =
+
+"Aguardando pagamento... Assim que o PIX for confirmado, esta mensagem será atualizada automaticamente.";
 
 function money(value){
 
@@ -1122,7 +1040,7 @@ function showPix(data){
 
  document.getElementById("checkout-message").textContent="";
 
- document.getElementById("pix-box").style.display="block";
+ box.style.display="block";
 
  const qr=data.qrcode||"";
 
@@ -1144,9 +1062,7 @@ function showPix(data){
 
  code.textContent=data.copy_paste||"";
 
- document.getElementById("payment-status").textContent=
-
-  "Pedido criado. Aguardando confirmação automática do pagamento.";
+ document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
  box.scrollIntoView({behavior:"smooth"});
 
@@ -1212,9 +1128,17 @@ async function checkPayment(){
 
   }
 
+  // Enquanto o pedido não for confirmado nem expirado,
+
+  // mantém a mensagem de aguardando pagamento.
+
+  document.getElementById("payment-status").textContent=PENDING_MESSAGE;
+
  }catch(error){
 
   // Uma falha temporária de consulta não altera o status do pedido.
+
+  document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
  }
 

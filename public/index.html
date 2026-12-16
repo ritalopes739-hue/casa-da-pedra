@@ -1032,7 +1032,7 @@ button.textContent="Gerar PIX dos produtos";
 
 }
 
-// QR CODE PIX AJUSTADO
+// QR CODE: UTILIZA A IMAGEM GERADA PELO SERVIDOR
 
 async function showPix(data){
 
@@ -1042,15 +1042,15 @@ const image=document.getElementById("pix-image");
 
 const code=document.getElementById("pix-copy-code");
 
-const pixCode=String(data.copy_paste || data.qrcode || "").trim();
+const message=document.getElementById("checkout-message");
 
-const originalQR=String(data.qrcode || "").trim();
+const pixCode=String(data.copy_paste || "").trim();
 
-document.getElementById("checkout-message").textContent="";
+const qrCodeImage=String(data.qr_code_image || "").trim();
+
+message.textContent="";
 
 box.style.display="block";
-
-code.textContent=pixCode;
 
 image.style.display="none";
 
@@ -1060,17 +1060,27 @@ image.onload=null;
 
 image.onerror=null;
 
+code.textContent=pixCode;
+
 if(!pixCode){
 
-document.getElementById("checkout-message").textContent=
+message.textContent="O código PIX não foi recebido. Entre em contato com a loja.";
 
-"A cobrança foi criada, mas o código PIX não foi recebido. Entre em contato com a loja.";
+box.scrollIntoView({behavior:"smooth"});
 
 return;
 
 }
 
-function generateFallback(){
+if(!qrCodeImage.startsWith("data:image/png;base64,")){
+
+message.textContent="A imagem do QR Code não foi recebida pelo servidor. Tente gerar o PIX novamente.";
+
+box.scrollIntoView({behavior:"smooth"});
+
+return;
+
+}
 
 image.onload=function(){
 
@@ -1082,69 +1092,21 @@ image.onerror=function(){
 
 image.style.display="none";
 
-document.getElementById("checkout-message").textContent=
-
-"Não foi possível carregar a imagem do QR Code. Utilize o código PIX copia e cola.";
+message.textContent="Não foi possível exibir o QR Code. Utilize o código PIX copia e cola.";
 
 };
 
-image.src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=2&data="+
-
-encodeURIComponent(pixCode);
-
-}
-
-// Se a CashinPay entregar uma imagem pronta, utiliza essa imagem.
-
-if(originalQR.startsWith("data:image/") || originalQR.startsWith("https://") || originalQR.startsWith("http://")){
-
-image.onload=function(){image.style.display="block";};
-
-image.onerror=function(){generateFallback();};
-
-image.src=originalQR;
-
-}else if(window.QRCode && typeof QRCode.toDataURL==="function"){
-
-// Caso contrário, gera o QR Code a partir do código PIX.
-
-try{
-
-const qrImage=await QRCode.toDataURL(pixCode,{
-
-width:320,
-
-margin:2,
-
-errorCorrectionLevel:"M"
-
-});
-
-image.onload=function(){image.style.display="block";};
-
-image.onerror=function(){generateFallback();};
-
-image.src=qrImage;
-
-}catch(error){
-
-console.error("Erro ao gerar QR Code:",error);
-
-generateFallback();
-
-}
-
-}else{
-
-generateFallback();
-
-}
+image.src=qrCodeImage;
 
 document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
 box.scrollIntoView({behavior:"smooth"});
 
-if(paymentCheckTimer)clearTimeout(paymentCheckTimer);
+if(paymentCheckTimer){
+
+clearTimeout(paymentCheckTimer);
+
+}
 
 checkPayment();
 

@@ -71,6 +71,8 @@ app.use(express.json());
 
 // Página inicial
 app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/public/index.html");
+});
   res.send("Casa da Pedra funcionando!");
 });
 

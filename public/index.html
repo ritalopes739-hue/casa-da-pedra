@@ -1,1215 +1,805 @@
 
-
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Casa da Pedra — Panelas e Tradições</title>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
 
 <style>
-
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
-
 body{font-family:Georgia,serif;background:#f5f0e6;color:#211d18}
 
 header{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;border-bottom:3px solid #b18a42}
-
 header h1{font-size:30px;letter-spacing:3px}
-
 header p{margin-top:8px}
 
-nav{background:#252019;padding:15px;text-align:center;position:sticky;top:0;z-index:5}
+/* MENU DE TRES BARRINHAS */
+nav{
+background:#252019;
+padding:12px 15px;
+position:sticky;
+top:0;
+z-index:50;
+text-align:center;
+border-bottom:1px solid #b18a42;
+}
 
-nav a{color:#f1dfb5;text-decoration:none;margin:0 8px;font-size:14px;display:inline-block;padding:5px}
+.menu-toggle{
+background:transparent;
+border:1px solid #b18a42;
+border-radius:6px;
+color:#e5c477;
+width:48px;
+height:42px;
+font-size:27px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+cursor:pointer;
+}
+
+.menu-toggle:hover{background:#49371e}
+
+.menu-links{
+display:none;
+flex-direction:column;
+align-items:center;
+gap:5px;
+padding:15px 0 5px;
+}
+
+.menu-links.open{display:flex}
+
+.menu-links a{
+color:#f1dfb5;
+text-decoration:none;
+font-size:15px;
+padding:12px 20px;
+width:100%;
+max-width:300px;
+border-bottom:1px solid #655333;
+}
+
+.menu-links a:hover{
+background:#49371e;
+color:#e5c477;
+}
 
 .hero{background:linear-gradient(135deg,#211c16,#59452b);color:#fff2d7;text-align:center;padding:75px 20px}
-
 .hero h2{font-size:34px;margin-bottom:16px}
-
 .hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto}
 
 .section{padding:50px 18px;text-align:center}
-
 .section h2{color:#735326;font-size:28px;margin-bottom:15px}
-
 .intro{line-height:1.7;max-width:750px;margin:0 auto 25px}
 
 .about{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;max-width:850px;margin:25px auto;padding:30px;line-height:1.9;text-align:center}
-
 .about p{margin-bottom:15px}
-
 .about p:last-child{margin-bottom:0}
 
 .whatsapp-button{position:fixed;right:18px;bottom:20px;z-index:100;background:#218c4a;color:white;text-decoration:none;padding:15px 20px;border-radius:40px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;box-shadow:0 4px 15px #0004}
-
 .whatsapp-button:hover{background:#176b38}
 
 .kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:30px auto}
-
 .card{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 5px 16px #00000012}
-
 .photo{height:220px;background:#28231c;display:flex;align-items:center;justify-content:center;overflow:hidden}
-
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-
 .card-content{padding:20px}
-
 .card h3{color:#735326;font-size:20px;margin-bottom:12px}
-
 .card p{font-size:14px;line-height:1.65;margin:9px 0}
-
 .card ul{padding-left:19px;font-size:14px;line-height:1.8;margin:10px 0}
-
 .price{font-size:24px;color:#735326;font-weight:bold;margin:16px 0}
-
 .old-price{font-size:16px;color:#8a8174;text-decoration:line-through;margin:12px 0 3px}
-
 .promo-price{font-size:26px;color:#735326;font-weight:bold;margin:3px 0 8px}
-
 .promo-savings{font-size:13px;color:#7b5c24;margin:0 0 12px}
-
 .life{border-top:1px solid #dfcfaa;margin-top:15px;padding-top:13px;color:#735326;font-weight:bold}
-
 .warning{font-size:13px!important;color:#725c3c;background:#f4ead5;padding:12px;border-radius:6px}
 
 button{cursor:pointer;font-family:Georgia,serif}
-
 .add-button,.buy-button{width:100%;background:#211d18;color:#e5c477;border:1px solid #b18a42;border-radius:6px;padding:13px;font-size:15px;margin-top:12px}
-
 .add-button:hover,.buy-button:hover{background:#49371e}
 
 .products{max-width:1000px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-
 .product{background:#fffaf0;border:1px solid #c5a66b;border-radius:8px;padding:17px;text-align:left}
-
 .product h3{font-size:16px;color:#735326;margin-bottom:8px}
-
 .product p{font-size:13px;margin:7px 0}
-
 .product .price{font-size:19px;margin:10px 0}
 
 .cart-area{max-width:850px;margin:25px auto;background:#211d18;color:#f8edda;border:1px solid #b18a42;border-radius:10px;padding:22px;text-align:left}
-
 .cart-area h3{color:#d8b56b;text-align:center;font-size:23px;margin-bottom:18px}
-
 .cart-empty{text-align:center;padding:20px;color:#d8c9a9}
-
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #655333;font-size:14px}
-
 .cart-item small{display:block;color:#d5c4a1;margin-top:5px}
-
 .quantity{display:flex;align-items:center;gap:8px;white-space:nowrap}
-
 .quantity button{width:28px;height:28px;border:1px solid #b18a42;background:#49371e;color:white;border-radius:4px;font-size:17px}
-
 .remove{background:transparent;border:0;color:#e8a6a0;font-size:12px;margin-top:5px}
 
 .summary{margin-top:20px;border-top:1px solid #b18a42;padding-top:15px}
-
 .summary p{display:flex;justify-content:space-between;gap:10px;margin:10px 0}
-
 .summary .total{font-size:23px;color:#e2c078;font-weight:bold}
-
 .discount-note{font-size:13px;color:#e2c078;line-height:1.6;margin-top:12px}
 
 .notice{margin:25px auto;max-width:700px;padding:25px;border:1px solid #c5a66b;background:#fffaf0;border-radius:8px;line-height:1.7}
 
 .checkout{display:none;max-width:850px;margin:25px auto;background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;padding:22px;text-align:left}
-
 .checkout h3{color:#735326;margin:20px 0 12px}
-
 .checkout label{display:block;font-size:14px;margin:12px 0 5px}
-
 .checkout input{width:100%;padding:12px;border:1px solid #c5a66b;border-radius:5px;font-family:Georgia,serif;font-size:15px;background:white}
-
 .checkout .buy-button{margin-top:20px}
 
 .freight-info{background:#f4ead5;border:1px solid #c5a66b;border-radius:7px;padding:15px;margin:15px 0;line-height:1.7;font-size:14px}
-
 .checkout-message{margin-top:15px;line-height:1.6;font-size:14px}
 
 .pix-box{display:none;background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;padding:20px;margin:25px auto;max-width:600px;text-align:center}
-
 .pix-box h3{color:#735326;margin-bottom:15px}
-
 .pix-box img{max-width:240px;width:100%;margin:15px auto;display:block}
-
 .pix-code{width:100%;min-height:90px;padding:12px;margin:12px 0;border:1px solid #c5a66b;border-radius:5px;overflow-wrap:anywhere}
-
 .secondary-button{background:#49371e;color:#fff2d7;border:1px solid #b18a42;border-radius:5px;padding:12px;width:100%;margin-top:8px}
-
 .status-message{padding:14px;background:#f4ead5;border-radius:6px;margin-top:15px;line-height:1.6}
 
 footer{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;font-size:13px;line-height:1.8}
 
 @media(max-width:600px){
-
 header h1{font-size:25px}
-
 .hero{padding:60px 18px}
-
 .hero h2{font-size:27px}
-
 .section{padding:38px 13px}
-
-nav a{margin:2px 4px;font-size:12px}
-
 .photo{height:205px}
-
 .cart-item{flex-wrap:wrap}
-
 .whatsapp-button{right:12px;bottom:15px;padding:13px 16px;font-size:12px}
-
 }
-
 </style>
-
 </head>
 
 <body>
 
 <header>
-
 <h1>CASA DA PEDRA</h1>
-
 <p>Panelas e Tradições</p>
-
 </header>
 
 <nav>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">☰</button>
 
+<div class="menu-links" id="menu-links">
 <a href="#inicio">Início</a>
-
 <a href="#quem-somos">Quem somos</a>
-
 <a href="#produtos">Nossos Kits</a>
-
 <a href="#adicionais">Peças avulsas</a>
-
 <a href="#carrinho">Carrinho</a>
-
+</div>
 </nav>
 
 <section class="hero" id="inicio">
-
 <h2>Tradição que transforma sua cozinha</h2>
-
 <p>Conheça nossa seleção de panelas e kits para diferentes estilos de cozinha. Qualidade, beleza e tradição em cada detalhe.</p>
-
 </section>
 
 <section class="section" id="quem-somos">
-
 <h2>Quem somos</h2>
-
 <div class="about">
-
 <p>Acreditamos que a cozinha é um dos lugares mais especiais da casa. Por isso, reunimos panelas e utensílios pensados para quem valoriza qualidade, beleza e praticidade no preparo das refeições.</p>
-
 <p>Nossa proposta é oferecer opções para diferentes estilos de cozinha, com kits especiais e produtos avulsos para você escolher o que combina com sua casa.</p>
-
 <p><strong>Casa da Pedra: tradição e cuidado em cada detalhe.</strong></p>
-
 </div>
-
 </section>
 
 <section class="section" id="produtos">
-
 <h2>Nossos quatro kits</h2>
-
 <p class="intro">Escolha seu kit e complete sua compra com peças individuais. Adicione produtos ao carrinho para visualizar automaticamente seus descontos.</p>
 
 <div class="kits">
 
 <article class="card">
-
 <div class="photo"><img src="/images/IMG_1470.png" alt="Kit Pedra-Sabão Artesanal Maciça"></div>
-
 <div class="card-content">
-
 <h3>Kit Pedra-Sabão Artesanal Maciça</h3>
-
 <p><strong>Material:</strong> Pedra-sabão 100% natural, alças em aço inox ou latão e acabamento polido e curado.</p>
-
 <p><strong>Composição:</strong> panelas de 2L, 3L e 4L e frigideira de 24 cm.</p>
-
 <p><strong>Características:</strong> base espessa, retenção prolongada de calor e visual rústico.</p>
-
 <p><strong>Uso indicado:</strong> gás, lenha, forno e churrasqueira.</p>
-
 <p class="life">Vida útil estimada: 10 a 20 anos ou mais.</p>
-
 <p class="warning">Cuidados: evite quedas, choque térmico e esponja de aço.</p>
-
 <div class="old-price">De R$ 1.250,00</div>
-
 <div class="promo-price">Por R$ 845,99</div>
-
 <div class="promo-savings">Você economiza R$ 404,01</div>
-
 <button class="add-button" onclick="addProduct('kit-pedra')">Adicionar kit ao carrinho</button>
-
 </div>
-
 </article>
 
 <article class="card">
-
 <div class="photo"><img src="/images/IMG_1469.png" alt="Kit Mineral Granito Moderno"></div>
-
 <div class="card-content">
-
 <h3>Kit Mineral / Granito Moderno</h3>
-
 <p><strong>Material:</strong> alumínio forjado com revestimento mineral de granito e cerâmica, sem PFOA.</p>
-
 <p><strong>Composição:</strong> 7 peças: caçarolas, panelas, frigideira e wok.</p>
-
 <p><strong>Características:</strong> leve, antiaderente e fácil de limpar.</p>
-
 <p><strong>Compatibilidade:</strong> gás, elétrico e indução.</p>
-
 <p class="life">Vida útil estimada: 3 a 6 anos.</p>
-
 <p class="warning">Cuidados: prefira utensílios de silicone ou madeira.</p>
-
 <div class="price">R$ 699,90</div>
-
 <button class="add-button" onclick="addProduct('kit-mineral')">Adicionar kit ao carrinho</button>
-
 </div>
-
 </article>
 
 <article class="card">
-
 <div class="photo"><img src="/images/IMG_1468.png" alt="Kit Popular Básico"></div>
-
 <div class="card-content">
-
 <h3>Kit Popular Básico</h3>
-
 <p><strong>Material:</strong> alumínio comum, revestimento antiaderente, alças plásticas e tampas de vidro.</p>
-
 <p><strong>Composição:</strong> 5 peças.</p>
-
 <p><strong>Características:</strong> leve, prático e indicado para uso diário.</p>
-
 <p><strong>Compatibilidade:</strong> gás e elétrico.</p>
-
 <p class="life">Vida útil estimada: 2 a 4 anos.</p>
-
 <p class="warning">Cuidados: evite fogo alto e preserve o antiaderente.</p>
-
 <div class="price">R$ 349,90</div>
-
 <button class="add-button" onclick="addProduct('kit-popular')">Adicionar kit ao carrinho</button>
-
 </div>
-
 </article>
 
 <article class="card">
-
 <div class="photo"><img src="/images/IMG_1467.png" alt="Kit Premium Sofisticado"></div>
-
 <div class="card-content">
-
 <h3>Kit Premium Sofisticado</h3>
-
 <p><strong>Material:</strong> alumínio fundido espesso, revestimento cerâmico mineral e alças em aço inox.</p>
-
 <p><strong>Composição:</strong> 8 peças: caçarolas, panelas, frigideira e wok.</p>
-
 <p><strong>Características:</strong> fundo triplo, distribuição de calor e design premium.</p>
-
 <p><strong>Compatibilidade:</strong> indução total.</p>
-
 <p class="life">Vida útil estimada: 5 a 10 anos.</p>
-
 <p class="warning">Cuidados: evite superaquecimento com a panela vazia.</p>
-
 <div class="old-price">De R$ 1.399,90</div>
-
 <div class="promo-price">Por R$ 945,99</div>
-
 <div class="promo-savings">Você economiza R$ 453,91</div>
-
 <button class="add-button" onclick="addProduct('kit-premium')">Adicionar kit ao carrinho</button>
-
 </div>
-
 </article>
 
 </div>
-
 </section>
 
 <section class="section" id="adicionais">
-
 <h2>Monte seu próprio conjunto</h2>
-
 <p class="intro">Escolha peças individuais para complementar sua cozinha. Os descontos progressivos são aplicados somente às peças adicionais quando houver pelo menos um kit no carrinho.</p>
-
 <h3>Pedra-Sabão Artesanal</h3>
-
 <div class="products" id="pedra-products"></div>
-
 <h3>Mineral / Granito Moderno</h3>
-
 <div class="products" id="mineral-products"></div>
-
 <h3>Popular Básico</h3>
-
 <div class="products" id="popular-products"></div>
-
 <h3>Premium Sofisticado</h3>
-
 <div class="products" id="premium-products"></div>
-
 </section>
 
 <section class="section" id="carrinho">
-
 <h2>Seu carrinho</h2>
-
 <p class="intro">Confira seus produtos, quantidades, descontos e valor total.</p>
 
 <div class="cart-area">
-
 <h3>CASA DA PEDRA — Meu pedido</h3>
-
 <div id="cart-items" class="cart-empty">Seu carrinho está vazio.</div>
-
 <div class="summary">
-
 <p><span>Valor dos kits:</span><strong id="kit-total">R$ 0,00</strong></p>
-
 <p><span>Peças adicionais:</span><strong id="extra-total">R$ 0,00</strong></p>
-
 <p><span>Desconto:</span><strong id="discount-total">R$ 0,00</strong></p>
-
 <p class="total"><span>Total dos produtos:</span><span id="grand-total">R$ 0,00</span></p>
-
 <p class="discount-note" id="discount-message">Adicione um kit e peças adicionais para desbloquear descontos progressivos.</p>
-
 </div>
-
 <button class="buy-button" onclick="continuePurchase()">Continuar compra</button>
-
 </div>
 
 <div class="notice">
-
 <strong>Como funciona a promoção?</strong>
-
 <p>É necessário adicionar pelo menos um dos quatro kits ao carrinho.</p>
-
 <p>1 peça adicional: 5% de desconto.</p>
-
 <p>2 peças adicionais: 10% de desconto.</p>
-
 <p>3 peças adicionais: 15% de desconto.</p>
-
 <p>4 ou mais peças adicionais: 20% de desconto.</p>
-
 <p><strong>O desconto é calculado somente sobre as peças adicionais, nunca sobre o valor dos kits.</strong></p>
-
 <p><strong>A promoção é válida somente para pedidos de até R$ 1.000,00.</strong></p>
-
 </div>
 
 <div class="checkout" id="checkout">
-
 <h2>Finalizar pedido</h2>
-
 <div class="freight-info">
-
 <strong>Importante sobre a entrega</strong>
-
 <p>O frete não está incluído no valor do PIX da loja.</p>
-
 <p>O pagamento da entrega será feito separadamente, diretamente à transportadora.</p>
-
 </div>
 
 <h3>Seus dados</h3>
-
 <label for="customer-name">Nome completo</label>
-
 <input id="customer-name" autocomplete="name" required>
-
 <label for="customer-email">E-mail</label>
-
 <input id="customer-email" type="email" autocomplete="email" required>
-
 <label for="customer-phone">Telefone com DDD</label>
-
 <input id="customer-phone" type="tel" autocomplete="tel" placeholder="11999999999" required>
-
 <label for="customer-document">CPF</label>
-
 <input id="customer-document" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
 
 <h3>Endereço de entrega</h3>
-
 <label for="address-cep">CEP</label>
-
 <input id="address-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
-
 <label for="address-street">Rua / Avenida</label>
-
 <input id="address-street" autocomplete="street-address" required>
-
 <label for="address-number">Número</label>
-
 <input id="address-number" required>
-
 <label for="address-complement">Complemento (opcional)</label>
-
 <input id="address-complement">
-
 <label for="address-neighborhood">Bairro</label>
-
 <input id="address-neighborhood" required>
-
 <label for="address-city">Cidade</label>
-
 <input id="address-city" required>
-
 <label for="address-state">Estado (UF)</label>
-
 <input id="address-state" maxlength="2" placeholder="SP" required>
 
 <div class="summary">
-
 <p><span>Valor dos produtos no PIX:</span><strong id="checkout-total">R$ 0,00</strong></p>
-
 <p><span>Frete:</span><strong>Pago separadamente</strong></p>
-
 </div>
-
 <button class="buy-button" id="generate-pix" onclick="createPix()">Gerar PIX dos produtos</button>
-
 <div class="checkout-message" id="checkout-message"></div>
-
 </div>
 
 <div class="pix-box" id="pix-box">
-
 <h3>Pagamento via PIX</h3>
-
 <p>Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.</p>
-
 <img id="pix-image" alt="QR Code PIX" style="display:none">
-
 <div class="pix-code" id="pix-copy-code"></div>
-
 <button class="secondary-button" onclick="copyPix()">Copiar código PIX</button>
-
 <div class="status-message" id="payment-status">Aguardando pagamento...</div>
-
 </div>
-
 </section>
 
 <footer>
-
 <strong>CASA DA PEDRA — Panelas e Tradições</strong>
-
 <p>Elegância, tradição e cuidado para sua cozinha.</p>
-
 </footer>
 
 <a class="whatsapp-button"
-
 href="https://wa.me/5567996096535?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Casa%20da%20Pedra%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
-
 target="_blank"
-
 rel="noopener noreferrer"
-
 aria-label="Fale conosco pelo WhatsApp">
-
 Fale conosco pelo WhatsApp
-
 </a>
 
 <script>
+/* CONTROLE DO MENU */
+const menuToggle=document.getElementById("menu-toggle");
+const menuLinks=document.getElementById("menu-links");
+
+menuToggle.addEventListener("click",function(){
+const isOpen=menuLinks.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(isOpen));
+menuToggle.setAttribute("aria-label",isOpen?"Fechar menu":"Abrir menu");
+menuToggle.textContent=isOpen?"✕":"☰";
+});
+
+menuLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",function(){
+menuLinks.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.setAttribute("aria-label","Abrir menu");
+menuToggle.textContent="☰";
+});
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+menuLinks.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.setAttribute("aria-label","Abrir menu");
+menuToggle.textContent="☰";
+}
+});
 
 const MAX_PIX = 1000;
 
 const promotionLimitMessage =
-
 " Atenção! A promoção é válida somente para compras de até R$ 1.000,00. O valor total do seu pedido ultrapassou esse limite. Retire alguns produtos do carrinho para continuar e aproveitar a promoção.";
 
 const products = {
-
 "kit-pedra": {name:"Kit Pedra-Sabão Artesanal Maciça",price:845.99,type:"kit"},
-
 "kit-mineral": {name:"Kit Mineral / Granito Moderno",price:699.90,type:"kit"},
-
 "kit-popular": {name:"Kit Popular Básico",price:349.90,type:"kit"},
-
 "kit-premium": {name:"Kit Premium Sofisticado",price:945.99,type:"kit"},
-
 "pedra-2l": {name:"Pedra-Sabão — Panela 2L",price:280,type:"extra"},
-
 "pedra-3l": {name:"Pedra-Sabão — Panela 3L",price:330,type:"extra"},
-
 "pedra-4l": {name:"Pedra-Sabão — Panela 4L",price:380,type:"extra"},
-
 "pedra-frigideira": {name:"Pedra-Sabão — Frigideira 24cm",price:260,type:"extra"},
-
 "mineral-c16": {name:"Mineral — Caçarola 16cm",price:95,type:"extra"},
-
 "mineral-c20": {name:"Mineral — Caçarola 20cm",price:120,type:"extra"},
-
 "mineral-c24": {name:"Mineral — Caçarola 24cm",price:145,type:"extra"},
-
 "mineral-p18": {name:"Mineral — Panela 18cm",price:90,type:"extra"},
-
 "mineral-p22": {name:"Mineral — Panela 22cm",price:115,type:"extra"},
-
 "mineral-f24": {name:"Mineral — Frigideira 24cm",price:110,type:"extra"},
-
 "mineral-w28": {name:"Mineral — Wok 28cm",price:145,type:"extra"},
-
 "popular-p16": {name:"Popular — Panela 16cm",price:45,type:"extra"},
-
 "popular-p18": {name:"Popular — Panela 18cm",price:55,type:"extra"},
-
 "popular-p20": {name:"Popular — Panela 20cm",price:65,type:"extra"},
-
 "popular-c22": {name:"Popular — Caçarola 22cm",price:75,type:"extra"},
-
 "popular-f22": {name:"Popular — Frigideira 22cm",price:60,type:"extra"},
-
 "premium-c16": {name:"Premium — Caçarola 16cm",price:160,type:"extra"},
-
 "premium-c20": {name:"Premium — Caçarola 20cm",price:190,type:"extra"},
-
 "premium-c24": {name:"Premium — Caçarola 24cm",price:220,type:"extra"},
-
 "premium-c28": {name:"Premium — Caçarola 28cm",price:250,type:"extra"},
-
 "premium-p18": {name:"Premium — Panela 18cm",price:150,type:"extra"},
-
 "premium-p22": {name:"Premium — Panela 22cm",price:180,type:"extra"},
-
 "premium-f24": {name:"Premium — Frigideira 24cm",price:190,type:"extra"},
-
 "premium-w28": {name:"Premium — Wok 28cm",price:230,type:"extra"}
-
 };
 
 const cart = {};
-
 let currentOrderId = null;
-
 let paymentCheckTimer = null;
 
 const PENDING_MESSAGE =
-
 "Aguardando pagamento... Assim que o PIX for confirmado, esta mensagem será atualizada automaticamente.";
 
 function money(value){
-
 return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
 }
 
 function exceedsPromotionLimit(total){
-
 return Math.round(total * 100) > MAX_PIX * 100;
-
 }
 
 function renderProducts(){
-
 const groups = {
-
 "pedra-products":["pedra-2l","pedra-3l","pedra-4l","pedra-frigideira"],
-
 "mineral-products":["mineral-c16","mineral-c20","mineral-c24","mineral-p18","mineral-p22","mineral-f24","mineral-w28"],
-
 "popular-products":["popular-p16","popular-p18","popular-p20","popular-c22","popular-f22"],
-
 "premium-products":["premium-c16","premium-c20","premium-c24","premium-c28","premium-p18","premium-p22","premium-f24","premium-w28"]
-
 };
 
 Object.entries(groups).forEach(([container,ids])=>{
-
 document.getElementById(container).innerHTML = ids.map(id=>{
-
 const p=products[id];
-
 return `<div class="product">
-
 <h3>${p.name}</h3>
-
 <div class="price">${money(p.price)}</div>
-
 <button class="add-button" onclick="addProduct('${id}')">Adicionar peça</button>
-
 </div>`;
-
 }).join("");
-
 });
-
 }
 
 function addProduct(id){
-
 if(!products[id])return;
-
 cart[id]=(cart[id]||0)+1;
-
 renderCart();
-
 document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
-
 }
 
 function changeQuantity(id,change){
-
 if(!cart[id])return;
-
 cart[id]+=change;
-
 if(cart[id]<=0)delete cart[id];
-
 renderCart();
-
 }
 
 function removeProduct(id){
-
 delete cart[id];
-
 renderCart();
-
 }
 
 function calculateTotals(){
-
 let kitTotal=0;
-
 let extraTotal=0;
-
 let extraCount=0;
-
 let hasKit=false;
 
 Object.keys(cart).forEach(id=>{
-
 const p=products[id];
-
 const subtotal=p.price*cart[id];
 
 if(p.type==="kit"){
-
 kitTotal+=subtotal;
-
 hasKit=true;
-
 }else{
-
 extraTotal+=subtotal;
-
 extraCount+=cart[id];
-
 }
-
 });
 
 let rate=0;
-
 if(hasKit){
-
 if(extraCount===1)rate=0.05;
-
 else if(extraCount===2)rate=0.10;
-
 else if(extraCount===3)rate=0.15;
-
 else if(extraCount>=4)rate=0.20;
-
 }
 
 const discount=extraTotal*rate;
-
 const total=kitTotal+extraTotal-discount;
 
 return {kitTotal,extraTotal,extraCount,hasKit,rate,discount,total};
-
 }
 
 function renderCart(){
-
 const container=document.getElementById("cart-items");
-
 const ids=Object.keys(cart);
 
 if(ids.length===0){
-
 container.className="cart-empty";
-
 container.innerHTML="Seu carrinho está vazio.";
-
 }else{
-
 container.className="";
-
 container.innerHTML=ids.map(id=>{
-
 const p=products[id];
-
 return `<div class="cart-item">
-
 <div>
-
 <strong>${p.name}</strong>
-
 <small>${money(p.price)} por unidade</small>
-
 <button class="remove" onclick="removeProduct('${id}')">Remover</button>
-
 </div>
-
 <div class="quantity">
-
 <button onclick="changeQuantity('${id}',-1)">−</button>
-
 <strong>${cart[id]}</strong>
-
 <button onclick="changeQuantity('${id}',1)">+</button>
-
 </div>
-
 </div>`;
-
 }).join("");
-
 }
 
 const t=calculateTotals();
 
 document.getElementById("kit-total").textContent=money(t.kitTotal);
-
 document.getElementById("extra-total").textContent=money(t.extraTotal);
-
 document.getElementById("discount-total").textContent="- "+money(t.discount);
-
 document.getElementById("grand-total").textContent=money(t.total);
-
 document.getElementById("checkout-total").textContent=money(t.total);
 
 let message="";
 
 if(exceedsPromotionLimit(t.total)){
-
 message="Seu pedido ultrapassou R$ 1.000,00. A promoção é válida somente para compras de até R$ 1.000,00.";
-
 }else if(!t.hasKit && t.extraCount>0){
-
 message="Adicione pelo menos um kit para liberar os descontos nas peças adicionais.";
-
 }else if(t.hasKit && t.extraCount===0){
-
 message="Adicione peças individuais para ganhar descontos progressivos.";
-
 }else if(t.hasKit){
-
 message=`Você ganhou ${t.rate*100}% de desconto nas peças adicionais!`;
-
 }else{
-
 message="Adicione um kit e peças adicionais para desbloquear descontos progressivos.";
-
 }
 
 document.getElementById("discount-message").textContent=message;
-
 }
 
 function continuePurchase(){
-
 if(Object.keys(cart).length===0){
-
 alert("Adicione produtos ao carrinho antes de continuar.");
-
 return;
-
 }
 
 const totals=calculateTotals();
 
 if(exceedsPromotionLimit(totals.total)){
-
 alert(promotionLimitMessage);
-
 return;
-
 }
 
 document.getElementById("checkout").style.display="block";
-
 document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
-
 }
 
 function digits(value){
-
 return String(value||"").replace(/\D/g,"");
-
 }
 
 function getCustomer(){
-
 return {
-
 name:document.getElementById("customer-name").value.trim(),
-
 email:document.getElementById("customer-email").value.trim(),
-
 phone:digits(document.getElementById("customer-phone").value),
-
 document:digits(document.getElementById("customer-document").value)
-
 };
-
 }
 
 function getAddress(){
-
 return {
-
 cep:digits(document.getElementById("address-cep").value),
-
 street:document.getElementById("address-street").value.trim(),
-
 number:document.getElementById("address-number").value.trim(),
-
 complement:document.getElementById("address-complement").value.trim(),
-
 neighborhood:document.getElementById("address-neighborhood").value.trim(),
-
 city:document.getElementById("address-city").value.trim(),
-
 state:document.getElementById("address-state").value.trim().toUpperCase()
-
 };
-
 }
 
 async function createPix(){
-
 const button=document.getElementById("generate-pix");
-
 const message=document.getElementById("checkout-message");
 
 if(Object.keys(cart).length===0){
-
 message.textContent="Seu carrinho está vazio.";
-
 return;
-
 }
 
 const totals=calculateTotals();
 
 if(exceedsPromotionLimit(totals.total)){
-
 message.textContent=promotionLimitMessage;
-
 return;
-
 }
 
 const customer=getCustomer();
-
 const address=getAddress();
 
 if(!customer.name || !customer.email || !customer.phone || !customer.document){
-
 message.textContent="Preencha todos os dados do cliente.";
-
 return;
-
 }
 
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)){
-
 message.textContent="Informe um e-mail válido.";
-
 return;
-
 }
 
 if(customer.phone.length<10 || customer.phone.length>13){
-
 message.textContent="Confira o telefone com DDD.";
-
 return;
-
 }
 
 if(customer.document.length!==11){
-
 message.textContent="Informe um CPF com 11 números.";
-
 return;
-
 }
 
 if(address.cep.length!==8 || !address.street || !address.number ||
-
 !address.neighborhood || !address.city || address.state.length!==2){
-
 message.textContent="Confira o endereço. Preencha CEP, rua, número, bairro, cidade e UF.";
-
 return;
-
 }
 
 const cartData=Object.entries(cart).map(([id,quantity])=>({id,quantity}));
 
 button.disabled=true;
-
 button.textContent="Gerando PIX...";
-
 message.textContent="Aguarde enquanto preparamos seu pagamento.";
 
 try{
-
 const response=await fetch("/criar-pix",{
-
 method:"POST",
-
 headers:{"Content-Type":"application/json"},
-
 body:JSON.stringify({cart:cartData,customer,address})
-
 });
 
 const data=await response.json();
 
 if(!response.ok || !data.success){
-
 throw new Error(data.error || data.message || "Não foi possível gerar o PIX.");
-
 }
 
 currentOrderId=data.order_id;
-
 await showPix(data);
 
 }catch(error){
-
 message.textContent=error.message || "Erro ao gerar PIX. Tente novamente.";
-
 }finally{
-
 button.disabled=false;
-
 button.textContent="Gerar PIX dos produtos";
-
 }
-
 }
 
 // QR CODE: UTILIZA A IMAGEM GERADA PELO SERVIDOR
-
 async function showPix(data){
-
 const box=document.getElementById("pix-box");
-
 const image=document.getElementById("pix-image");
-
 const code=document.getElementById("pix-copy-code");
-
 const message=document.getElementById("checkout-message");
 
 const pixCode=String(data.copy_paste || "").trim();
-
 const qrCodeImage=String(data.qr_code_image || "").trim();
 
 message.textContent="";
-
 box.style.display="block";
-
 image.style.display="none";
-
 image.removeAttribute("src");
-
 image.onload=null;
-
 image.onerror=null;
-
 code.textContent=pixCode;
 
 if(!pixCode){
-
 message.textContent="O código PIX não foi recebido. Entre em contato com a loja.";
-
 box.scrollIntoView({behavior:"smooth"});
-
 return;
-
 }
 
 if(!qrCodeImage.startsWith("data:image/png;base64,")){
-
 message.textContent="A imagem do QR Code não foi recebida pelo servidor. Tente gerar o PIX novamente.";
-
 box.scrollIntoView({behavior:"smooth"});
-
 return;
-
 }
 
 image.onload=function(){
-
 image.style.display="block";
-
 };
 
 image.onerror=function(){
-
 image.style.display="none";
-
 message.textContent="Não foi possível exibir o QR Code. Utilize o código PIX copia e cola.";
-
 };
 
 image.src=qrCodeImage;
 
 document.getElementById("payment-status").textContent=PENDING_MESSAGE;
-
 box.scrollIntoView({behavior:"smooth"});
 
 if(paymentCheckTimer){
-
 clearTimeout(paymentCheckTimer);
-
 }
 
 checkPayment();
-
 }
 
 async function copyPix(){
-
 const code=document.getElementById("pix-copy-code").textContent;
 
 if(!code){
-
 alert("Código PIX não disponível.");
-
 return;
-
 }
 
 try{
-
 await navigator.clipboard.writeText(code);
-
 alert("Código PIX copiado!");
-
 }catch(error){
-
 alert("Não foi possível copiar automaticamente. Selecione e copie o código.");
-
 }
-
 }
 
 async function checkPayment(){
-
 if(!currentOrderId)return;
 
 try{
-
 const response=await fetch("/pedido/"+encodeURIComponent(currentOrderId));
-
 const data=await response.json();
 
 if(response.ok && data.status==="paid"){
-
 document.getElementById("payment-status").textContent=
-
 "Pagamento confirmado! Obrigado por comprar na Casa da Pedra.";
-
 return;
-
 }
 
 if(response.ok && data.status==="expired"){
-
 document.getElementById("payment-status").textContent=
-
 "Este PIX expirou. Entre em contato com a loja para gerar outro pagamento.";
-
 return;
-
 }
 
 document.getElementById("payment-status").textContent=PENDING_MESSAGE;
 
 }catch(error){
-
 document.getElementById("payment-status").textContent=PENDING_MESSAGE;
-
 }
 
 paymentCheckTimer=setTimeout(checkPayment,5000);
-
 }
 
 document.getElementById("customer-document").addEventListener("input",function(){
-
 let v=digits(this.value).slice(0,11);
-
 v=v.replace(/(\d{3})(\d)/,"$1.$2");
-
 v=v.replace(/(\d{3})(\d)/,"$1.$2");
-
 v=v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
-
 this.value=v;
-
 });
 
 document.getElementById("address-cep").addEventListener("input",function(){
-
 let v=digits(this.value).slice(0,8);
-
 if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);
-
 this.value=v;
-
 });
 
 renderProducts();
-
 renderCart();
-
 </script>
 
 </body>
-
 </html>

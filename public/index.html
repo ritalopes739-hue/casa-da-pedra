@@ -1,4 +1,4 @@
- 
+
 
 <!DOCTYPE html>
 
@@ -16,33 +16,85 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 
+html{scroll-behavior:smooth}
+
 body{font-family:Georgia,serif;background:#f5f0e6;color:#211d18}
 
-header{background:#171512;color:#d8b56b;text-align:center;padding:28px 15px;border-bottom:3px solid #b18a42}
+header{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;border-bottom:3px solid #b18a42}
 
-header h1{font-size:28px;letter-spacing:2px}
+header h1{font-size:30px;letter-spacing:3px}
 
 header p{margin-top:8px}
 
-nav{background:#252019;padding:15px;text-align:center}
+nav{background:#252019;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
 
-nav a{color:#f1dfb5;text-decoration:none;margin:0 10px;font-size:14px}
+nav a{color:#f1dfb5;text-decoration:none;margin:0 9px;font-size:14px;display:inline-block;padding:4px}
 
-.hero{background:linear-gradient(135deg,#29231b,#51402b);color:#fff2d7;text-align:center;padding:75px 20px}
+nav a:hover{color:#d8b56b}
 
-.hero h2{font-size:32px;margin-bottom:15px}
+.hero{background:linear-gradient(135deg,#211c16,#59452b);color:#fff2d7;text-align:center;padding:85px 20px}
 
-.hero p{font-size:17px;line-height:1.6}
+.hero h2{font-size:34px;margin-bottom:16px}
 
-.section{padding:45px 18px;text-align:center}
+.hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto}
 
-.section h2{color:#735326;font-size:27px;margin-bottom:18px}
+.section{padding:55px 18px;text-align:center}
 
-.section p{line-height:1.7;max-width:600px;margin:auto}
+.section h2{color:#735326;font-size:29px;margin-bottom:15px}
 
-.notice{margin:25px auto 0;max-width:500px;padding:25px;border:1px solid #c5a66b;background:#fffaf0;border-radius:8px}
+.intro{line-height:1.7;max-width:700px;margin:0 auto 30px}
 
-footer{background:#171512;color:#d8b56b;text-align:center;padding:25px;font-size:13px}
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:30px auto}
+
+.card{background:#fffaf0;border:1px solid #c5a66b;border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 5px 16px #00000012}
+
+.photo{height:175px;background:linear-gradient(135deg,#28231c,#665239);display:flex;align-items:center;justify-content:center;color:#e4c783;text-align:center;padding:20px;font-size:18px;letter-spacing:1px}
+
+.card-content{padding:22px}
+
+.card h3{color:#735326;font-size:21px;margin-bottom:12px}
+
+.card p{font-size:14px;line-height:1.65;margin:9px 0}
+
+.card strong{color:#49371e}
+
+.card ul{padding-left:19px;font-size:14px;line-height:1.8;margin:10px 0}
+
+.life{border-top:1px solid #dfcfaa;margin-top:15px;padding-top:13px;color:#735326;font-weight:bold}
+
+.warning{font-size:13px!important;color:#725c3c;background:#f4ead5;padding:12px;border-radius:6px}
+
+.notice{margin:25px auto;max-width:700px;padding:25px;border:1px solid #c5a66b;background:#fffaf0;border-radius:8px;line-height:1.7}
+
+.promo{max-width:750px;margin:25px auto;background:#211d18;color:#f8edda;border:1px solid #b18a42;border-radius:10px;padding:25px;text-align:left}
+
+.promo h3{text-align:center;color:#d8b56b;font-size:23px;margin-bottom:20px}
+
+.promo-row{display:flex;justify-content:space-between;gap:15px;padding:14px 5px;border-bottom:1px solid #655333}
+
+.promo-row:last-child{border:0}
+
+.discount{color:#e2c078;font-size:22px;font-weight:bold;white-space:nowrap}
+
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:800px;margin:25px auto}
+
+.extra div{background:#fffaf0;border:1px solid #c5a66b;padding:18px;border-radius:8px}
+
+footer{background:#171512;color:#d8b56b;text-align:center;padding:30px 15px;font-size:13px;line-height:1.8}
+
+@media(max-width:600px){
+
+header h1{font-size:25px}
+
+.hero{padding:65px 18px}
+
+.hero h2{font-size:28px}
+
+.section{padding:42px 14px}
+
+nav a{margin:3px 5px;font-size:13px}
+
+}
 
 </style>
 
@@ -62,7 +114,11 @@ footer{background:#171512;color:#d8b56b;text-align:center;padding:25px;font-size
 
 <a href="#inicio">Início</a>
 
-<a href="#produtos">Produtos</a>
+<a href="#produtos">Nossos Kits</a>
+
+<a href="#materiais">Materiais</a>
+
+<a href="#adicionais">Itens adicionais</a>
 
 <a href="#promocoes">Promoções</a>
 
@@ -72,35 +128,229 @@ footer{background:#171512;color:#d8b56b;text-align:center;padding:25px;font-size
 
 <h2>Tradição que transforma sua cozinha</h2>
 
-<p>Descubra a beleza e a qualidade das panelas de pedra.</p>
+<p>Conheça nossa seleção de panelas e kits para diferentes estilos de cozinha. Qualidade, beleza e tradição em cada detalhe.</p>
 
 </section>
 
 <section class="section" id="produtos">
 
-<h2>Nossos Produtos</h2>
+<h2>Nossos quatro kits</h2>
 
-<p>Uma coleção especial de panelas de pedra está sendo preparada para você.</p>
+<p class="intro">Escolha o conjunto que combina com sua cozinha. Cada modelo possui materiais, características e cuidados próprios.</p>
 
-<div class="notice">
+<div class="kits">
 
-<strong>Em breve, nossa coleção completa!</strong>
+<article class="card">
 
-<p>Modelos, tamanhos e novidades especiais.</p>
+<div class="photo">FOTO DO KIT PEDRA-SABÃO</div>
+
+<div class="card-content">
+
+<h3>1. Kit Pedra-Sabão Artesanal Maciça</h3>
+
+<p><strong>Material:</strong> Pedra-sabão (esteatita) 100% natural, alças em aço inox ou latão e acabamento polido e curado com óleo próprio para alimentos.</p>
+
+<p><strong>Composição:</strong></p>
+
+<ul>
+
+<li>Panela de 2 litros</li>
+
+<li>Panela de 3 litros</li>
+
+<li>Panela de 4 litros</li>
+
+<li>Frigideira de 24 cm</li>
+
+<li>Grelha</li>
+
+</ul>
+
+<p><strong>Características:</strong> Base espessa, retenção prolongada de calor, peso elevado e visual rústico.</p>
+
+<p><strong>Uso indicado:</strong> Gás, lenha, forno e churrasqueira.</p>
+
+<p class="life">Vida útil estimada: 10 a 20 anos ou mais, com os cuidados adequados.</p>
+
+<p class="warning">Cuidados: evite quedas e choque térmico. Não utilize esponja de aço.</p>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="photo">FOTO DO KIT MINERAL</div>
+
+<div class="card-content">
+
+<h3>2. Kit Mineral / Granito Moderno</h3>
+
+<p><strong>Material:</strong> Alumínio forjado com revestimento mineral (pó de granito e cerâmica), alças em baquelite ou silicone e sem PFOA.</p>
+
+<p><strong>Composição:</strong> Kit de 7 peças com caçarolas, panelas, frigideira e wok.</p>
+
+<p><strong>Características:</strong> Fundo difusor, estrutura leve, revestimento antiaderente e limpeza fácil.</p>
+
+<p><strong>Compatibilidade:</strong> Fogões a gás, elétricos e de indução.</p>
+
+<p><strong>Cura:</strong> Não necessita de cura.</p>
+
+<p class="life">Vida útil estimada: 3 a 6 anos.</p>
+
+<p class="warning">Cuidados: evite utensílios metálicos. Prefira silicone ou madeira para preservar o revestimento.</p>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="photo">FOTO DO KIT POPULAR</div>
+
+<div class="card-content">
+
+<h3>3. Kit Popular Básico</h3>
+
+<p><strong>Material:</strong> Alumínio comum, revestimento antiaderente simples, alças plásticas resistentes e tampas de vidro.</p>
+
+<p><strong>Composição:</strong> Kit de 5 peças.</p>
+
+<p><strong>Características:</strong> Leve, prático e indicado para apartamentos e uso diário.</p>
+
+<p><strong>Compatibilidade:</strong> Fogões a gás e elétricos.</p>
+
+<p class="life">Vida útil estimada: 2 a 4 anos.</p>
+
+<p class="warning">Cuidados: evite fogo alto e verifique as orientações do fabricante para lavagem. O antiaderente pode desgastar com o tempo.</p>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="photo">FOTO DO KIT PREMIUM</div>
+
+<div class="card-content">
+
+<h3>4. Kit Premium Sofisticado</h3>
+
+<p><strong>Material:</strong> Alumínio fundido espesso, revestimento cerâmico mineral de alta performance, alças em aço inox e acabamento premium.</p>
+
+<p><strong>Composição:</strong> Kit completo de 8 ou 10 peças.</p>
+
+<p><strong>Características:</strong> Fundo triplo, distribuição de calor e design moderno para mesa posta.</p>
+
+<p><strong>Compatibilidade:</strong> Indução total.</p>
+
+<p class="life">Vida útil estimada: 5 a 10 anos.</p>
+
+<p class="warning">Cuidados: evite superaquecimento com a panela vazia e preserve o revestimento.</p>
+
+</div>
+
+</article>
 
 </div>
 
 </section>
 
-<section class="section" id="promocoes">
+<section class="section" id="materiais">
 
-<h2>Kits e Promoções</h2>
+<h2>Materiais e cuidados</h2>
 
-<p>Prepare-se para conhecer nossos kits prontos e montar sua própria combinação com descontos especiais.</p>
+<p class="intro">Cada linha possui uma composição diferente. Consulte a ficha técnica do modelo escolhido antes de utilizar ou limpar sua panela.</p>
+
+<div class="notice">
+
+<strong>Pedra-sabão maciça não é o mesmo que revestimento mineral.</strong>
+
+<p>A pedra-sabão é uma pedra natural. Já os kits mineral, popular e premium utilizam estruturas de alumínio com diferentes tipos de revestimento.</p>
+
+</div>
 
 </section>
 
-<footer>CASA DA PEDRA — Panelas e Tradições</footer>
+<section class="section" id="adicionais">
+
+<h2>Complete sua cozinha</h2>
+
+<p class="intro">Além dos quatro kits, você poderá adicionar produtos individuais à sua compra, conforme a disponibilidade.</p>
+
+<div class="extra">
+
+<div>Panelas individuais</div>
+
+<div>Frigideiras</div>
+
+<div>Grelhas</div>
+
+<div>Tampas</div>
+
+<div>Acessórios</div>
+
+</div>
+
+<p class="intro">Os itens adicionais participantes poderão gerar descontos progressivos quando comprados junto com um dos quatro kits.</p>
+
+</section>
+
+<section class="section" id="promocoes">
+
+<h2>Promoção progressiva</h2>
+
+<p class="intro">Compre pelo menos um dos quatro kits e adicione mais itens participantes para conquistar descontos maiores.</p>
+
+<div class="promo">
+
+<h3>Complete seu kit e economize!</h3>
+
+<div class="promo-row">
+
+<span>Kit + 1 item adicional</span>
+
+<span class="discount">5% OFF</span>
+
+</div>
+
+<div class="promo-row">
+
+<span>Kit + 2 itens adicionais</span>
+
+<span class="discount">10% OFF</span>
+
+</div>
+
+<div class="promo-row">
+
+<span>Kit + 3 itens adicionais</span>
+
+<span class="discount">15% OFF</span>
+
+</div>
+
+<div class="promo-row">
+
+<span>Kit + 4 ou mais itens adicionais</span>
+
+<span class="discount">20% OFF</span>
+
+</div>
+
+</div>
+
+<p class="intro">A promoção depende da compra de pelo menos um dos quatro kits e da inclusão de itens adicionais participantes. Os descontos serão aplicados conforme as condições da oferta.</p>
+
+</section>
+
+<footer>
+
+<strong>CASA DA PEDRA — Panelas e Tradições</strong>
+
+<p>Elegância, tradição e cuidado para sua cozinha.</p>
+
+</footer>
 
 </body>
 
